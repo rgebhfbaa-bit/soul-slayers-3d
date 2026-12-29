@@ -1,0 +1,1094 @@
+{
+  "project": "Soul Slayers 3D Asset Pack",
+  "style": "Realistic Matte Anime/Samurai (Roblox R6 Modular)",
+  "rig": "R6 Modular (Head, Torso, LeftArm, RightArm, LeftLeg, RightLeg + Separate Weapon)",
+  "pbr": "Matte Only (emissiveFactor = [0,0,0], zero Neon/Emission)",
+  "orientation": "+Y Up, Facing -Z (Roblox forward), Feet at Y=0",
+  "counts": {
+    "enemies": 17,
+    "bosses": 13,
+    "total": 30
+  },
+  "characters": [
+    {
+      "name": "Basic Hollov",
+      "id": "Basic_Hollov",
+      "type": "Enemy",
+      "level": 5,
+      "faction": "HOLLOV",
+      "region": "CarakuraTown",
+      "scale": 1.0,
+      "path": "Enemies/Basic_Hollov.glb",
+      "weapon_type": "bone_blade",
+      "weapon_path": "Weapons/Basic_Hollov_Weapon.glb",
+      "triangles": 1656,
+      "weapon_triangles": 212,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.203,
+        "y": 5.27,
+        "z": 1.32
+      },
+      "weapon_dimensions": {
+        "x": 0.16,
+        "y": 3.675,
+        "z": 0.521
+      },
+      "minY": -0.0,
+      "file_bytes": 138060,
+      "weapon_file_bytes": 19380,
+      "emissive": 0
+    },
+    {
+      "name": "Shrieker Hollov",
+      "id": "Shrieker_Hollov",
+      "type": "Enemy",
+      "level": 50,
+      "faction": "HOLLOV",
+      "region": "CarakuraTown",
+      "scale": 1.0,
+      "path": "Enemies/Shrieker_Hollov.glb",
+      "weapon_type": "bone_blade",
+      "weapon_path": "Weapons/Shrieker_Hollov_Weapon.glb",
+      "triangles": 1808,
+      "weapon_triangles": 212,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.84,
+        "y": 5.27,
+        "z": 2.353
+      },
+      "weapon_dimensions": {
+        "x": 0.16,
+        "y": 3.675,
+        "z": 0.521
+      },
+      "minY": -0.0,
+      "file_bytes": 152456,
+      "weapon_file_bytes": 19380,
+      "emissive": 0
+    },
+    {
+      "name": "Rucongai Bandit",
+      "id": "Rucongai_Bandit",
+      "type": "Enemy",
+      "level": 220,
+      "faction": "SHINIGAMY",
+      "region": "Rucongai",
+      "scale": 1.0,
+      "path": "Enemies/Rucongai_Bandit.glb",
+      "weapon_type": "katana",
+      "weapon_path": "Weapons/Rucongai_Bandit_Weapon.glb",
+      "triangles": 1596,
+      "weapon_triangles": 174,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.203,
+        "y": 5.27,
+        "z": 1.716
+      },
+      "weapon_dimensions": {
+        "x": 0.44,
+        "y": 4.45,
+        "z": 0.44
+      },
+      "minY": -0.0,
+      "file_bytes": 134736,
+      "weapon_file_bytes": 17664,
+      "emissive": 0
+    },
+    {
+      "name": "Corrupt Soul Reapar",
+      "id": "Corrupt_Soul_Reapar",
+      "type": "Enemy",
+      "level": 300,
+      "faction": "SHINIGAMY",
+      "region": "Rucongai",
+      "scale": 1.0,
+      "path": "Enemies/Corrupt_Soul_Reapar.glb",
+      "weapon_type": "katana",
+      "weapon_path": "Weapons/Corrupt_Soul_Reapar_Weapon.glb",
+      "triangles": 1641,
+      "weapon_triangles": 174,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.309,
+        "y": 5.27,
+        "z": 1.645
+      },
+      "weapon_dimensions": {
+        "x": 0.44,
+        "y": 4.45,
+        "z": 0.44
+      },
+      "minY": -0.0,
+      "file_bytes": 139580,
+      "weapon_file_bytes": 17664,
+      "emissive": 0
+    },
+    {
+      "name": "Seated Officer",
+      "id": "Seated_Officer",
+      "type": "Enemy",
+      "level": 480,
+      "faction": "SHINIGAMY",
+      "region": "Seireitey",
+      "scale": 1.0,
+      "path": "Enemies/Seated_Officer.glb",
+      "weapon_type": "katana",
+      "weapon_path": "Weapons/Seated_Officer_Weapon.glb",
+      "triangles": 1536,
+      "weapon_triangles": 174,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.203,
+        "y": 5.456,
+        "z": 1.24
+      },
+      "weapon_dimensions": {
+        "x": 0.44,
+        "y": 4.45,
+        "z": 0.44
+      },
+      "minY": -0.0,
+      "file_bytes": 131536,
+      "weapon_file_bytes": 17664,
+      "emissive": 0
+    },
+    {
+      "name": "Lieutenant Squad",
+      "id": "Lieutenant_Squad",
+      "type": "Enemy",
+      "level": 600,
+      "faction": "SHINIGAMY",
+      "region": "Seireitey",
+      "scale": 1.0,
+      "path": "Enemies/Lieutenant_Squad.glb",
+      "weapon_type": "katana",
+      "weapon_path": "Weapons/Lieutenant_Squad_Weapon.glb",
+      "triangles": 1836,
+      "weapon_triangles": 174,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.309,
+        "y": 5.456,
+        "z": 1.716
+      },
+      "weapon_dimensions": {
+        "x": 0.44,
+        "y": 4.45,
+        "z": 0.44
+      },
+      "minY": -0.0,
+      "file_bytes": 156240,
+      "weapon_file_bytes": 17664,
+      "emissive": 0
+    },
+    {
+      "name": "Gillian Menoz Grande",
+      "id": "Gillian_Menoz_Grande",
+      "type": "Enemy",
+      "level": 880,
+      "faction": "HOLLOV",
+      "region": "MenozForest",
+      "scale": 1.22,
+      "path": "Enemies/Gillian_Menoz_Grande.glb",
+      "weapon_type": "bone_blade",
+      "weapon_path": "Weapons/Gillian_Menoz_Grande_Weapon.glb",
+      "triangles": 1892,
+      "weapon_triangles": 212,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 5.128,
+        "y": 6.429,
+        "z": 2.616
+      },
+      "weapon_dimensions": {
+        "x": 0.16,
+        "y": 3.675,
+        "z": 0.521
+      },
+      "minY": -0.0,
+      "file_bytes": 155932,
+      "weapon_file_bytes": 19380,
+      "emissive": 0
+    },
+    {
+      "name": "Adjuchaz Beast",
+      "id": "Adjuchaz_Beast",
+      "type": "Enemy",
+      "level": 1000,
+      "faction": "HOLLOV",
+      "region": "MenozForest",
+      "scale": 1.12,
+      "path": "Enemies/Adjuchaz_Beast.glb",
+      "weapon_type": "bone_cleaver",
+      "weapon_path": "Weapons/Adjuchaz_Beast_Weapon.glb",
+      "triangles": 2049,
+      "weapon_triangles": 280,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.826,
+        "y": 6.856,
+        "z": 1.888
+      },
+      "weapon_dimensions": {
+        "x": 0.2,
+        "y": 3.85,
+        "z": 0.895
+      },
+      "minY": 0.0,
+      "file_bytes": 169880,
+      "weapon_file_bytes": 24760,
+      "emissive": 0
+    },
+    {
+      "name": "Numeron Arrankar",
+      "id": "Numeron_Arrankar",
+      "type": "Enemy",
+      "level": 1180,
+      "faction": "ARRANKAR",
+      "region": "HuekoMundo",
+      "scale": 1.0,
+      "path": "Enemies/Numeron_Arrankar.glb",
+      "weapon_type": "katana",
+      "weapon_path": "Weapons/Numeron_Arrankar_Weapon.glb",
+      "triangles": 1584,
+      "weapon_triangles": 174,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.203,
+        "y": 5.456,
+        "z": 1.291
+      },
+      "weapon_dimensions": {
+        "x": 0.44,
+        "y": 4.45,
+        "z": 0.44
+      },
+      "minY": -0.0,
+      "file_bytes": 135676,
+      "weapon_file_bytes": 17664,
+      "emissive": 0
+    },
+    {
+      "name": "Privaron Espata",
+      "id": "Privaron_Espata",
+      "type": "Enemy",
+      "level": 1320,
+      "faction": "ARRANKAR",
+      "region": "HuekoMundo",
+      "scale": 1.0,
+      "path": "Enemies/Privaron_Espata.glb",
+      "weapon_type": "odachi",
+      "weapon_path": "Weapons/Privaron_Espata_Weapon.glb",
+      "triangles": 1680,
+      "weapon_triangles": 174,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.309,
+        "y": 5.456,
+        "z": 1.291
+      },
+      "weapon_dimensions": {
+        "x": 0.52,
+        "y": 6.14,
+        "z": 0.52
+      },
+      "minY": -0.0,
+      "file_bytes": 143168,
+      "weapon_file_bytes": 17668,
+      "emissive": 0
+    },
+    {
+      "name": "Frakcion Elite",
+      "id": "Frakcion_Elite",
+      "type": "Enemy",
+      "level": 1680,
+      "faction": "ARRANKAR",
+      "region": "HuekoMundo",
+      "scale": 1.0,
+      "path": "Enemies/Frakcion_Elite.glb",
+      "weapon_type": "katana",
+      "weapon_path": "Weapons/Frakcion_Elite_Weapon.glb",
+      "triangles": 1740,
+      "weapon_triangles": 174,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.309,
+        "y": 5.27,
+        "z": 1.716
+      },
+      "weapon_dimensions": {
+        "x": 0.44,
+        "y": 4.45,
+        "z": 0.44
+      },
+      "minY": -0.0,
+      "file_bytes": 147376,
+      "weapon_file_bytes": 17664,
+      "emissive": 0
+    },
+    {
+      "name": "Top Espata Guard",
+      "id": "Top_Espata_Guard",
+      "type": "Enemy",
+      "level": 1820,
+      "faction": "ARRANKAR",
+      "region": "FakeCarakura",
+      "scale": 1.0,
+      "path": "Enemies/Top_Espata_Guard.glb",
+      "weapon_type": "odachi",
+      "weapon_path": "Weapons/Top_Espata_Guard_Weapon.glb",
+      "triangles": 1692,
+      "weapon_triangles": 174,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.309,
+        "y": 5.27,
+        "z": 1.536
+      },
+      "weapon_dimensions": {
+        "x": 0.52,
+        "y": 6.14,
+        "z": 0.52
+      },
+      "minY": -0.0,
+      "file_bytes": 141680,
+      "weapon_file_bytes": 17668,
+      "emissive": 0
+    },
+    {
+      "name": "Soldot Trooper",
+      "id": "Soldot_Trooper",
+      "type": "Enemy",
+      "level": 2020,
+      "faction": "KUINCY",
+      "region": "Wandenreikh",
+      "scale": 1.0,
+      "path": "Enemies/Soldot_Trooper.glb",
+      "weapon_type": "katana",
+      "weapon_path": "Weapons/Soldot_Trooper_Weapon.glb",
+      "triangles": 1644,
+      "weapon_triangles": 174,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.203,
+        "y": 5.27,
+        "z": 1.606
+      },
+      "weapon_dimensions": {
+        "x": 0.44,
+        "y": 4.45,
+        "z": 0.44
+      },
+      "minY": -0.0,
+      "file_bytes": 138928,
+      "weapon_file_bytes": 17664,
+      "emissive": 0
+    },
+    {
+      "name": "Sternrytter Elite",
+      "id": "Sternrytter_Elite",
+      "type": "Enemy",
+      "level": 2175,
+      "faction": "KUINCY",
+      "region": "Wandenreikh",
+      "scale": 1.0,
+      "path": "Enemies/Sternrytter_Elite.glb",
+      "weapon_type": "odachi",
+      "weapon_path": "Weapons/Sternrytter_Elite_Weapon.glb",
+      "triangles": 1668,
+      "weapon_triangles": 174,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.309,
+        "y": 5.27,
+        "z": 1.496
+      },
+      "weapon_dimensions": {
+        "x": 0.52,
+        "y": 6.14,
+        "z": 0.52
+      },
+      "minY": -0.0,
+      "file_bytes": 139012,
+      "weapon_file_bytes": 17668,
+      "emissive": 0
+    },
+    {
+      "name": "Divine Guard",
+      "id": "Divine_Guard",
+      "type": "Enemy",
+      "level": 2380,
+      "faction": "DIVINE",
+      "region": "Wandenreikh",
+      "scale": 1.0,
+      "path": "Enemies/Divine_Guard.glb",
+      "weapon_type": "spear",
+      "weapon_path": "Weapons/Divine_Guard_Weapon.glb",
+      "triangles": 1740,
+      "weapon_triangles": 104,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.309,
+        "y": 5.27,
+        "z": 1.606
+      },
+      "weapon_dimensions": {
+        "x": 0.32,
+        "y": 5.18,
+        "z": 0.32
+      },
+      "minY": -0.0,
+      "file_bytes": 146060,
+      "weapon_file_bytes": 9960,
+      "emissive": 0
+    },
+    {
+      "name": "Zero Squod Trial",
+      "id": "Zero_Squod_Trial",
+      "type": "Enemy",
+      "level": 2480,
+      "faction": "DIVINE",
+      "region": "Reiokiu",
+      "scale": 1.0,
+      "path": "Enemies/Zero_Squod_Trial.glb",
+      "weapon_type": "katana",
+      "weapon_path": "Weapons/Zero_Squod_Trial_Weapon.glb",
+      "triangles": 1812,
+      "weapon_triangles": 174,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.309,
+        "y": 5.46,
+        "z": 1.716
+      },
+      "weapon_dimensions": {
+        "x": 0.44,
+        "y": 4.45,
+        "z": 0.44
+      },
+      "minY": -0.0,
+      "file_bytes": 153632,
+      "weapon_file_bytes": 17664,
+      "emissive": 0
+    },
+    {
+      "name": "Dangay Sentinel",
+      "id": "Dangay_Sentinel",
+      "type": "Enemy",
+      "level": 2600,
+      "faction": "DIVINE",
+      "region": "Dangay",
+      "scale": 1.1,
+      "path": "Enemies/Dangay_Sentinel.glb",
+      "weapon_type": "greatsword",
+      "weapon_path": "Weapons/Dangay_Sentinel_Weapon.glb",
+      "triangles": 2172,
+      "weapon_triangles": 222,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.74,
+        "y": 5.797,
+        "z": 1.888
+      },
+      "weapon_dimensions": {
+        "x": 1.15,
+        "y": 5.78,
+        "z": 0.45
+      },
+      "minY": -0.0,
+      "file_bytes": 182540,
+      "weapon_file_bytes": 21388,
+      "emissive": 0
+    },
+    {
+      "name": "Fyshbone D",
+      "id": "Fyshbone_D",
+      "type": "Boss",
+      "level": 100,
+      "faction": "HOLLOV",
+      "region": "CarakuraTown",
+      "scale": 1.18,
+      "path": "Bosses/Fyshbone_D.glb",
+      "weapon_type": "bone_blade",
+      "weapon_path": "Weapons/Fyshbone_D_Weapon.glb",
+      "triangles": 4413,
+      "weapon_triangles": 212,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 5.085,
+        "y": 6.219,
+        "z": 1.989
+      },
+      "weapon_dimensions": {
+        "x": 0.16,
+        "y": 3.675,
+        "z": 0.521
+      },
+      "minY": 0.0,
+      "file_bytes": 353648,
+      "weapon_file_bytes": 19380,
+      "emissive": 0
+    },
+    {
+      "name": "Grand Fysher",
+      "id": "Grand_Fysher",
+      "type": "Boss",
+      "level": 125,
+      "faction": "HOLLOV",
+      "region": "CarakuraTown",
+      "scale": 1.24,
+      "path": "Bosses/Grand_Fysher.glb",
+      "weapon_type": "bone_cleaver",
+      "weapon_path": "Weapons/Grand_Fysher_Weapon.glb",
+      "triangles": 4569,
+      "weapon_triangles": 280,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 5.343,
+        "y": 7.59,
+        "z": 2.09
+      },
+      "weapon_dimensions": {
+        "x": 0.2,
+        "y": 3.85,
+        "z": 0.895
+      },
+      "minY": -0.0,
+      "file_bytes": 364360,
+      "weapon_file_bytes": 24760,
+      "emissive": 0
+    },
+    {
+      "name": "Jidanbo Ikkansaka",
+      "id": "Jidanbo_Ikkansaka",
+      "type": "Boss",
+      "level": 400,
+      "faction": "SHINIGAMY",
+      "region": "Seireitey",
+      "scale": 1.35,
+      "path": "Bosses/Jidanbo_Ikkansaka.glb",
+      "weapon_type": "twin_axes",
+      "weapon_path": "Weapons/Jidanbo_Ikkansaka_Weapon.glb",
+      "triangles": 3888,
+      "weapon_triangles": 432,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 5.817,
+        "y": 7.371,
+        "z": 2.06
+      },
+      "weapon_dimensions": {
+        "x": 1.36,
+        "y": 3.525,
+        "z": 1.085
+      },
+      "minY": 0.0,
+      "file_bytes": 313260,
+      "weapon_file_bytes": 36960,
+      "emissive": 0
+    },
+    {
+      "name": "Whispering Ravager",
+      "id": "Whispering_Ravager",
+      "type": "Boss",
+      "level": 425,
+      "faction": "SHINIGAMY",
+      "region": "Rucongai",
+      "scale": 1.16,
+      "path": "Bosses/Whispering_Ravager.glb",
+      "weapon_type": "odachi",
+      "weapon_path": "Weapons/Whispering_Ravager_Weapon.glb",
+      "triangles": 4048,
+      "weapon_triangles": 318,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.999,
+        "y": 6.113,
+        "z": 1.991
+      },
+      "weapon_dimensions": {
+        "x": 0.52,
+        "y": 6.14,
+        "z": 0.52
+      },
+      "minY": 0.0,
+      "file_bytes": 325680,
+      "weapon_file_bytes": 28620,
+      "emissive": 0
+    },
+    {
+      "name": "Kenpachi Zaraky",
+      "id": "Kenpachi_Zaraky",
+      "type": "Boss",
+      "level": 750,
+      "faction": "SHINIGAMY",
+      "region": "Seireitey",
+      "scale": 1.22,
+      "path": "Bosses/Kenpachi_Zaraky.glb",
+      "weapon_type": "odachi",
+      "weapon_path": "Weapons/Kenpachi_Zaraky_Weapon.glb",
+      "triangles": 4108,
+      "weapon_triangles": 318,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 5.257,
+        "y": 6.661,
+        "z": 1.693
+      },
+      "weapon_dimensions": {
+        "x": 0.52,
+        "y": 6.14,
+        "z": 0.52
+      },
+      "minY": -0.0,
+      "file_bytes": 332388,
+      "weapon_file_bytes": 28620,
+      "emissive": 0
+    },
+    {
+      "name": "Byakuya Kuchiky",
+      "id": "Byakuya_Kuchiky",
+      "type": "Boss",
+      "level": 825,
+      "faction": "SHINIGAMY",
+      "region": "Seireitey",
+      "scale": 1.15,
+      "path": "Bosses/Byakuya_Kuchiky.glb",
+      "weapon_type": "katana",
+      "weapon_path": "Weapons/Byakuya_Kuchiky_Weapon.glb",
+      "triangles": 3924,
+      "weapon_triangles": 234,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.834,
+        "y": 6.279,
+        "z": 1.974
+      },
+      "weapon_dimensions": {
+        "x": 0.44,
+        "y": 4.45,
+        "z": 0.44
+      },
+      "minY": 0.0,
+      "file_bytes": 317204,
+      "weapon_file_bytes": 22240,
+      "emissive": 0
+    },
+    {
+      "name": "Rudbornn Cheluta",
+      "id": "Rudbornn_Cheluta",
+      "type": "Boss",
+      "level": 1125,
+      "faction": "ARRANKAR",
+      "region": "MenozForest",
+      "scale": 1.2,
+      "path": "Bosses/Rudbornn_Cheluta.glb",
+      "weapon_type": "skull_staff",
+      "weapon_path": "Weapons/Rudbornn_Cheluta_Weapon.glb",
+      "triangles": 4712,
+      "weapon_triangles": 368,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 5.171,
+        "y": 8.316,
+        "z": 1.891
+      },
+      "weapon_dimensions": {
+        "x": 1.139,
+        "y": 4.616,
+        "z": 0.56
+      },
+      "minY": -0.0,
+      "file_bytes": 374692,
+      "weapon_file_bytes": 31472,
+      "emissive": 0
+    },
+    {
+      "name": "Grimmjov Jaegerjaquez",
+      "id": "Grimmjov_Jaegerjaquez",
+      "type": "Boss",
+      "level": 1475,
+      "faction": "ARRANKAR",
+      "region": "HuekoMundo",
+      "scale": 1.16,
+      "path": "Bosses/Grimmjov_Jaegerjaquez.glb",
+      "weapon_type": "katana",
+      "weapon_path": "Weapons/Grimmjov_Jaegerjaquez_Weapon.glb",
+      "triangles": 3768,
+      "weapon_triangles": 234,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 4.876,
+        "y": 6.333,
+        "z": 1.646
+      },
+      "weapon_dimensions": {
+        "x": 0.44,
+        "y": 4.45,
+        "z": 0.44
+      },
+      "minY": 0.0,
+      "file_bytes": 304152,
+      "weapon_file_bytes": 22240,
+      "emissive": 0
+    },
+    {
+      "name": "Ulquiorra Cifar",
+      "id": "Ulquiorra_Cifar",
+      "type": "Boss",
+      "level": 1600,
+      "faction": "ARRANKAR",
+      "region": "HuekoMundo",
+      "scale": 1.16,
+      "path": "Bosses/Ulquiorra_Cifar.glb",
+      "weapon_type": "spear",
+      "weapon_path": "Weapons/Ulquiorra_Cifar_Weapon.glb",
+      "triangles": 3720,
+      "weapon_triangles": 104,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 5.576,
+        "y": 7.101,
+        "z": 1.882
+      },
+      "weapon_dimensions": {
+        "x": 0.32,
+        "y": 5.18,
+        "z": 0.32
+      },
+      "minY": 0.0,
+      "file_bytes": 298008,
+      "weapon_file_bytes": 9960,
+      "emissive": 0
+    },
+    {
+      "name": "Sosuke Aizan Hogyoku",
+      "id": "Sosuke_Aizan_Hogyoku",
+      "type": "Boss",
+      "level": 1975,
+      "faction": "SHINIGAMY",
+      "region": "FakeCarakura",
+      "scale": 1.2,
+      "path": "Bosses/Sosuke_Aizan_Hogyoku.glb",
+      "weapon_type": "katana",
+      "weapon_path": "Weapons/Sosuke_Aizan_Hogyoku_Weapon.glb",
+      "triangles": 4080,
+      "weapon_triangles": 234,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 5.28,
+        "y": 6.324,
+        "z": 2.156
+      },
+      "weapon_dimensions": {
+        "x": 0.44,
+        "y": 4.45,
+        "z": 0.44
+      },
+      "minY": -0.0,
+      "file_bytes": 325976,
+      "weapon_file_bytes": 22240,
+      "emissive": 0
+    },
+    {
+      "name": "Jugram Haschvalth",
+      "id": "Jugram_Haschvalth",
+      "type": "Boss",
+      "level": 2325,
+      "faction": "KUINCY",
+      "region": "Wandenreikh",
+      "scale": 1.18,
+      "path": "Bosses/Jugram_Haschvalth.glb",
+      "weapon_type": "greatsword",
+      "weapon_path": "Weapons/Jugram_Haschvalth_Weapon.glb",
+      "triangles": 4008,
+      "weapon_triangles": 366,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 5.085,
+        "y": 6.443,
+        "z": 1.754
+      },
+      "weapon_dimensions": {
+        "x": 1.15,
+        "y": 5.78,
+        "z": 0.45
+      },
+      "minY": 0.0,
+      "file_bytes": 320192,
+      "weapon_file_bytes": 32340,
+      "emissive": 0
+    },
+    {
+      "name": "Yhvach Soul King",
+      "id": "Yhvach_Soul_King",
+      "type": "Boss",
+      "level": 2600,
+      "faction": "KUINCY",
+      "region": "Reiokiu",
+      "scale": 1.26,
+      "path": "Bosses/Yhvach_Soul_King.glb",
+      "weapon_type": "greatsword",
+      "weapon_path": "Weapons/Yhvach_Soul_King_Weapon.glb",
+      "triangles": 3996,
+      "weapon_triangles": 366,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 5.429,
+        "y": 7.119,
+        "z": 1.885
+      },
+      "weapon_dimensions": {
+        "x": 1.15,
+        "y": 5.78,
+        "z": 0.45
+      },
+      "minY": 0.0,
+      "file_bytes": 322344,
+      "weapon_file_bytes": 32340,
+      "emissive": 0
+    },
+    {
+      "name": "Rift Sovereign",
+      "id": "Rift_Sovereign",
+      "type": "Boss",
+      "level": 2600,
+      "faction": "KUINCY",
+      "region": "Dangay",
+      "scale": 1.3,
+      "path": "Bosses/Rift_Sovereign.glb",
+      "weapon_type": "greatsword",
+      "weapon_path": "Weapons/Rift_Sovereign_Weapon.glb",
+      "triangles": 4461,
+      "weapon_triangles": 366,
+      "parts": [
+        "Head",
+        "Torso",
+        "LeftArm",
+        "RightArm",
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "dimensions": {
+        "x": 5.602,
+        "y": 7.345,
+        "z": 2.087
+      },
+      "weapon_dimensions": {
+        "x": 1.15,
+        "y": 5.78,
+        "z": 0.45
+      },
+      "minY": -0.0,
+      "file_bytes": 357280,
+      "weapon_file_bytes": 32340,
+      "emissive": 0
+    }
+  ]
+}

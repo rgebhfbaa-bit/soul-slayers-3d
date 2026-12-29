@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soul Slayers — معرض المجسمات ثلاثية الأبعاد (30 شخصية)</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --panel: #14161b;
+      --panel-2: #1b1e25;
+      --border: #2a2e38;
+      --gold: #b09352;
+      --gold-dim: #7c683a;
+      --ivory: #e6dfd1;
+      --muted: #9297a3;
+      --danger: #8c4144;
+      --ok: #5c7a67;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ivory);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(180deg, #16181f 0%, #0e1014 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px;
+      border: 1px solid var(--gold);
+      background: #1b1d24;
+      display: grid; place-items: center;
+      font-weight: 800; color: var(--gold); letter-spacing: 1px;
+      border-radius: 6px;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; color: var(--ivory); }
+    .brand p { font-size: 0.78rem; color: var(--muted); }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      background: var(--panel-2);
+      color: var(--ivory);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--gold); background: #222630; }
+    .btn-primary {
+      background: var(--gold);
+      color: #0e0f12;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: #c4a661; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr 300px;
+      gap: 0;
+      flex: 1;
+      min-height: calc(100vh - 73px);
+    }
+    @media (max-width: 1120px) {
+      .layout { grid-template-columns: 1fr; }
+      .viewer-wrap { min-height: 460px; }
+    }
+
+    /* Sidebar List */
+    .sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 73px);
+    }
+    .filters {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-input {
+      width: 100%;
+      background: #0f1115;
+      border: 1px solid var(--border);
+      color: var(--ivory);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .filter-row { display: flex; gap: 6px; }
+    .filter-row select, .tab-btn {
+      flex: 1;
+      background: #0f1115;
+      border: 1px solid var(--border);
+      color: var(--ivory);
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(176, 147, 82, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .roster {
+      overflow-y: auto;
+      flex: 1;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #101216;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .card-item:hover { border-color: var(--gold-dim); background: #181b22; }
+    .card-item.active {
+      border-color: var(--gold);
+      background: rgba(176, 147, 82, 0.11);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-name { font-weight: 600; font-size: 0.88rem; }
+    .badge {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge-boss { border-color: var(--gold-dim); color: var(--gold); background: rgba(176,147,82,0.1); }
+    .badge-enemy { border-color: #3a404d; color: #b5bac2; }
+    .card-meta { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+
+    /* 3D Viewer */
+    .viewer-wrap {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #20242d 0%, #0d0e12 75%);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #canvas-container { flex: 1; width: 100%; height: 100%; position: relative; }
+    .viewer-hud {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      left: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 10px;
+    }
+    .viewer-title {
+      background: rgba(16, 18, 23, 0.82);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+      pointer-events: auto;
+    }
+    .viewer-title h2 { font-size: 1.05rem; color: var(--ivory); }
+    .viewer-title span { font-size: 0.76rem; color: var(--gold); }
+    .controls-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(16, 18, 23, 0.88);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 95%;
+    }
+    .ctrl-btn {
+      background: #1b1e26;
+      color: var(--ivory);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover, .ctrl-btn.active { border-color: var(--gold); color: var(--gold); }
+    .loader-msg {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      color: var(--gold);
+      font-size: 0.92rem;
+      background: rgba(12, 13, 16, 0.45);
+      pointer-events: none;
+    }
+
+    /* Specs Panel */
+    .specs {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+      max-height: calc(100vh - 73px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .specs h3 {
+      font-size: 0.88rem;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .stat {
+      background: #101216;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .stat-label { font-size: 0.7rem; color: var(--muted); }
+    .stat-val { font-size: 0.9rem; font-weight: 700; margin-top: 2px; color: var(--ivory); }
+    .parts-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .part-chip {
+      font-size: 0.72rem;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: #1b1e25;
+      border: 1px solid var(--border);
+      color: var(--ivory);
+      direction: ltr;
+    }
+    .pbr-ok {
+      border: 1px solid var(--ok);
+      background: rgba(92, 122, 103, 0.14);
+      color: #a9c7b4;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+    }
+    .dl-group { display: flex; flex-direction: column; gap: 6px; }
+    .dl-group .btn { justify-content: center; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">SS</div>
+      <div>
+        <h1>Soul Slayers — معرض المجسمات ثلاثية الأبعاد</h1>
+        <p>17 عدو • 13 زعيم • 30 سلاح منفصل • R6 Modular • PBR Matte Only</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="btn" href="./manifest.json" download>📄 manifest.json</a>
+      <a class="btn btn-primary" href="./SoulSlayers_3D_Assets.zip" download>⬇ تحميل الحزمة الكاملة (.ZIP)</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="filters">
+        <input id="search" class="search-input" type="text" placeholder="ابحث باسم الشخصية أو المنطقة..." />
+        <div class="filter-row">
+          <button class="tab-btn active" data-type="ALL">الكل (30)</button>
+          <button class="tab-btn" data-type="Enemy">الأعداء (17)</button>
+          <button class="tab-btn" data-type="Boss">الزعماء (13)</button>
+        </div>
+        <div class="filter-row">
+          <select id="factionFilter">
+            <option value="ALL">كل الفصائل</option>
+            <option value="HOLLOV">HOLLOV</option>
+            <option value="SHINIGAMY">SHINIGAMY</option>
+            <option value="ARRANKAR">ARRANKAR</option>
+            <option value="KUINCY">KUINCY</option>
+            <option value="DIVINE">DIVINE</option>
+          </select>
+        </div>
+      </div>
+      <div id="roster" class="roster"></div>
+    </aside>
+
+    <main class="viewer-wrap">
+      <div id="canvas-container"></div>
+      <div class="loader-msg" id="loaderMsg">جاري تحميل المجسم ثلاثي الأبعاد...</div>
+      <div class="viewer-hud">
+        <div class="viewer-title">
+          <h2 id="vName">اختر شخصية</h2>
+          <span id="vSub">Soul Slayers 3D</span>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <button class="ctrl-btn" data-cam="front">أمام (-Z)</button>
+        <button class="ctrl-btn" data-cam="side">جانبي</button>
+        <button class="ctrl-btn" data-cam="back">خلف (+Z)</button>
+        <button class="ctrl-btn" data-cam="hero">3/4</button>
+        <button class="ctrl-btn active" id="toggleWeapon">إظهار السلاح</button>
+        <button class="ctrl-btn active" id="toggleRotate">دوران تلقائي</button>
+        <button class="ctrl-btn" id="toggleWire">Wireframe</button>
+      </div>
+    </main>
+
+    <aside class="specs">
+      <div>
+        <h3>المواصفات التقنية</h3>
+        <div class="stat-grid" style="margin-top:8px">
+          <div class="stat"><div class="stat-label">النوع</div><div class="stat-val" id="sType">—</div></div>
+          <div class="stat"><div class="stat-label">المستوى</div><div class="stat-val" id="sLevel">—</div></div>
+          <div class="stat"><div class="stat-label">الفصيلة</div><div class="stat-val" id="sFaction">—</div></div>
+          <div class="stat"><div class="stat-label">المنطقة</div><div class="stat-val" id="sRegion">—</div></div>
+          <div class="stat"><div class="stat-label">مضلعات الشخصية</div><div class="stat-val" id="sTris">—</div></div>
+          <div class="stat"><div class="stat-label">مضلعات السلاح</div><div class="stat-val" id="sWTris">—</div></div>
+          <div class="stat"><div class="stat-label">التكبير (Scale)</div><div class="stat-val" id="sScale">—</div></div>
+          <div class="stat"><div class="stat-label">نوع السلاح</div><div class="stat-val" id="sWType">—</div></div>
+        </div>
+      </div>
+
+      <div>
+        <h3>أجزاء الهيكل (R6 Modular)</h3>
+        <div id="sParts" class="parts-list" style="margin-top:8px"></div>
+      </div>
+
+      <div class="pbr-ok">
+        ✓ <strong>PBR Matte Only</strong> — لا يوجد Neon أو Emission<br/>
+        ✓ <code>emissiveFactor = [0, 0, 0]</code><br/>
+        ✓ الأقدام ملامسة للصفر (<code>Y = 0</code>) وموجهة للأمام (<code>-Z</code>)
+      </div>
+
+      <div>
+        <h3>التحميل المباشر</h3>
+        <div class="dl-group" style="margin-top:8px">
+          <a id="dlChar" class="btn btn-primary" href="#" download>⬇ تحميل مجسم الشخصية (.GLB)</a>
+          <a id="dlWpn" class="btn" href="#" download>⚔ تحميل مجسم السلاح (.GLB)</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0f1116);
+
+    const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(4.2, 4.2, -7.8);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 2.7, 0);
+    controls.enableDamping = true;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.4;
+    controls.update();
+
+    // Matte PBR Studio Lighting (No Neon)
+    const hemi = new THREE.HemisphereLight(0xeae6dc, 0x262930, 1.15);
+    scene.add(hemi);
+    const key = new THREE.DirectionalLight(0xfff5e4, 1.45);
+    key.position.set(6, 10, -8);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0xaab4c7, 0.65);
+    rim.position.set(-7, 6, 8);
+    scene.add(rim);
+
+    // Subtle ground grid
+    const grid = new THREE.GridHelper(18, 18, 0x3b3f4a, 0x1d2027);
+    scene.add(grid);
+
+    const loader = new GLTFLoader();
+    let currentChar = null;
+    let currentWpn = null;
+    let showWeapon = true;
+    let wireframe = false;
+
+    function applyWireframe(obj) {
+      if (!obj) return;
+      obj.traverse(child => {
+        if (child.isMesh && child.material) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach(m => { m.wireframe = wireframe; });
+        }
+      });
+    }
+
+    function setCameraPreset(preset) {
+      const target = new THREE.Vector3(0, 2.7, 0);
+      controls.target.copy(target);
+      if (preset === 'front') camera.position.set(0, 3.0, -8.8);
+      else if (preset === 'back') camera.position.set(0, 3.0, 8.8);
+      else if (preset === 'side') camera.position.set(8.8, 3.0, 0);
+      else camera.position.set(4.5, 4.1, -7.8);
+      controls.update();
+    }
+
+    let manifestData = [];
+    let selectedId = null;
+
+    async function loadCharacter(entry) {
+      selectedId = entry.id;
+      document.querySelectorAll('.card-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.id === entry.id);
+      });
+      document.getElementById('loaderMsg').style.display = 'grid';
+
+      // Update HUD + Specs
+      document.getElementById('vName').textContent = entry.name;
+      document.getElementById('vSub').textContent = `${entry.type} • Lv.${entry.level} • ${entry.faction} • ${entry.region}`;
+      document.getElementById('sType').textContent = entry.type === 'Boss' ? 'زعيم (Boss)' : 'عدو (Enemy)';
+      document.getElementById('sLevel').textContent = `Lv.${entry.level}`;
+      document.getElementById('sFaction').textContent = entry.faction;
+      document.getElementById('sRegion').textContent = entry.region;
+      document.getElementById('sTris').textContent = `${entry.triangles.toLocaleString()} tris`;
+      document.getElementById('sWTris').textContent = `${entry.weapon_triangles.toLocaleString()} tris`;
+      document.getElementById('sScale').textContent = `${entry.scale}x`;
+      document.getElementById('sWType').textContent = entry.weapon_type;
+      document.getElementById('sParts').innerHTML = entry.parts.map(p => `<span class="part-chip">${p}</span>`).join('');
+      document.getElementById('dlChar').href = `./${entry.path}`;
+      document.getElementById('dlWpn').href = `./${entry.weapon_path}`;
+
+      if (currentChar) { scene.remove(currentChar); currentChar = null; }
+      if (currentWpn) { scene.remove(currentWpn); currentWpn = null; }
+
+      try {
+        const gltf = await loader.loadAsync(`./${entry.path}`);
+        currentChar = gltf.scene;
+        applyWireframe(currentChar);
+        scene.add(currentChar);
+
+        const wGltf = await loader.loadAsync(`./${entry.weapon_path}`);
+        currentWpn = wGltf.scene;
+        currentWpn.position.set(2.4 * (entry.scale || 1), 0, -0.35);
+        currentWpn.visible = showWeapon;
+        applyWireframe(currentWpn);
+        scene.add(currentWpn);
+      } catch (err) {
+        console.error('GLB load error:', err);
+      } finally {
+        document.getElementById('loaderMsg').style.display = 'none';
+      }
+    }
+
+    let typeFilter = 'ALL';
+    let factionFilter = 'ALL';
+    let query = '';
+
+    function renderRoster() {
+      const box = document.getElementById('roster');
+      const filtered = manifestData.filter(c => {
+        if (typeFilter !== 'ALL' && c.type !== typeFilter) return false;
+        if (factionFilter !== 'ALL' && c.faction !== factionFilter) return false;
+        if (query && !(`${c.name} ${c.region} ${c.faction}`.toLowerCase().includes(query))) return false;
+        return true;
+      });
+      box.innerHTML = filtered.map(c => `
+        <div class="card-item ${c.id === selectedId ? 'active' : ''}" data-id="${c.id}">
+          <div class="card-top">
+            <span class="card-name">${c.name}</span>
+            <span class="badge ${c.type === 'Boss' ? 'badge-boss' : 'badge-enemy'}">${c.type === 'Boss' ? 'BOSS' : 'Lv.' + c.level}</span>
+          </div>
+          <div class="card-meta">${c.faction} • ${c.region} • ${c.triangles.toLocaleString()} tris</div>
+        </div>
+      `).join('');
+      box.querySelectorAll('.card-item').forEach(el => {
+        el.onclick = () => {
+          const item = manifestData.find(x => x.id === el.dataset.id);
+          if (item) loadCharacter(item);
+        };
+      });
+    }
+
+    // UI Bindings
+    document.getElementById('search').addEventListener('input', e => {
+      query = e.target.value.trim().toLowerCase();
+      renderRoster();
+    });
+    document.getElementById('factionFilter').addEventListener('change', e => {
+      factionFilter = e.target.value;
+      renderRoster();
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        typeFilter = btn.dataset.type;
+        renderRoster();
+      };
+    });
+    document.querySelectorAll('[data-cam]').forEach(btn => {
+      btn.onclick = () => setCameraPreset(btn.dataset.cam);
+    });
+    document.getElementById('toggleWeapon').onclick = function() {
+      showWeapon = !showWeapon;
+      this.classList.toggle('active', showWeapon);
+      if (currentWpn) currentWpn.visible = showWeapon;
+    };
+    document.getElementById('toggleRotate').onclick = function() {
+      controls.autoRotate = !controls.autoRotate;
+      this.classList.toggle('active', controls.autoRotate);
+    };
+    document.getElementById('toggleWire').onclick = function() {
+      wireframe = !wireframe;
+      this.classList.toggle('active', wireframe);
+      applyWireframe(currentChar);
+      applyWireframe(currentWpn);
+    };
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Load manifest & first boss
+    const res = await fetch('./manifest.json');
+    const manifest = await res.json();
+    manifestData = manifest.characters;
+    renderRoster();
+    if (manifestData.length > 0) {
+      loadCharacter(manifestData.find(x => x.type === 'Boss') || manifestData[0]);
+    }
+  </script>
+</body>
+</html>
