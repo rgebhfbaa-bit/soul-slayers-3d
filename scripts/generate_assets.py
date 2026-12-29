@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Generates all 17 Enemies, 13 Bosses, and 30 separate Weapons for Soul Slayers 3D
-in strictly PBR Matte R6 Modular glTF 2.0 (.glb) format + manifest.json.
+Soul Slayers 3D v2 — Authentic Roblox R6 Style + Fierce/Menacing Expressions
+Generates all 17 Enemies, 13 Bosses, and 30 separate Weapons in strictly PBR Matte
+R6 Modular glTF 2.0 (.glb) format + manifest.json.
+Orientation: +Y Up, facing -Z (Roblox forward), feet grounded at Y = 0.
 """
 
 import json
@@ -22,38 +24,41 @@ ENEMIES_DIR.mkdir(parents=True, exist_ok=True)
 BOSSES_DIR.mkdir(parents=True, exist_ok=True)
 WEAPONS_DIR.mkdir(parents=True, exist_ok=True)
 
-# Shared Matte PBR Palette (Zero Emission, Zero Neon)
+
 def make_materials(palette: dict) -> dict:
     mats = {}
     defaults = {
-        "bone": ("#DDD6C7", 0.78, 0.04),
-        "bone_dark": ("#A89F8D", 0.82, 0.05),
-        "skin_pale": ("#CFC7BA", 0.86, 0.0),
-        "skin_warm": ("#BDA48E", 0.85, 0.0),
-        "charcoal": ("#24262B", 0.88, 0.04),
-        "obsidian": ("#17181C", 0.62, 0.25),
-        "slate": ("#3D424A", 0.76, 0.18),
-        "iron": ("#50555E", 0.54, 0.68),
-        "steel": ("#8D939C", 0.46, 0.78),
-        "silver_matte": ("#B5BAC2", 0.45, 0.75),
-        "bronze": ("#8A6D46", 0.56, 0.64),
-        "gold_tarnished": ("#B09352", 0.50, 0.70),
-        "ivory": ("#E3DDD0", 0.84, 0.02),
-        "white_cloth": ("#D4CFC4", 0.90, 0.01),
-        "grey_cloth": ("#686A6E", 0.92, 0.01),
-        "brown_cloth": ("#594A3B", 0.92, 0.01),
-        "navy_cloth": ("#1E2430", 0.90, 0.02),
-        "crimson_matte": ("#5C282B", 0.88, 0.03),
-        "purple_matte": ("#3A2D45", 0.88, 0.04),
-        "olive_cloth": ("#4A4C3E", 0.92, 0.02),
-        "rose_ivory": ("#BFA6A3", 0.88, 0.02),
-        "blue_grey": ("#5C6E7E", 0.86, 0.08),
-        "green_steel": ("#556861", 0.48, 0.65),
-        "leather": ("#2D2520", 0.82, 0.06),
-        "blonde": ("#BDA46D", 0.82, 0.02),
-        "blue_hair": ("#4F6E82", 0.84, 0.02),
-        "wood_dark": ("#3B2D22", 0.90, 0.02),
-        "hogyoku_matte": ("#566E7F", 0.48, 0.28),
+        "bone": ("#DCD4C4", 0.78, 0.04),
+        "bone_dark": ("#9E9583", 0.84, 0.05),
+        "skin_pale": ("#C7BFB2", 0.86, 0.0),
+        "skin_warm": ("#B59A82", 0.85, 0.0),
+        "charcoal": ("#1E2025", 0.88, 0.05),
+        "obsidian": ("#121317", 0.60, 0.28),
+        "slate": ("#353A42", 0.76, 0.20),
+        "iron": ("#4A4F59", 0.52, 0.70),
+        "steel": ("#858C96", 0.44, 0.80),
+        "silver_matte": ("#ADB3BC", 0.44, 0.76),
+        "bronze": ("#82653F", 0.54, 0.66),
+        "gold_tarnished": ("#A88A49", 0.48, 0.72),
+        "ivory": ("#DDD6C7", 0.84, 0.02),
+        "white_cloth": ("#CFC9BD", 0.90, 0.01),
+        "grey_cloth": ("#5B5E63", 0.92, 0.01),
+        "brown_cloth": ("#4F4032", 0.92, 0.01),
+        "navy_cloth": ("#191F2B", 0.90, 0.02),
+        "crimson_matte": ("#572125", 0.88, 0.03),
+        "purple_matte": ("#32253D", 0.88, 0.04),
+        "olive_cloth": ("#414436", 0.92, 0.02),
+        "rose_ivory": ("#B59996", 0.88, 0.02),
+        "blue_grey": ("#516373", 0.86, 0.08),
+        "green_steel": ("#4B5E57", 0.48, 0.65),
+        "leather": ("#261F1A", 0.82, 0.06),
+        "blonde": ("#B59C64", 0.82, 0.02),
+        "blue_hair": ("#456478", 0.84, 0.02),
+        "wood_dark": ("#34261C", 0.90, 0.02),
+        "hogyoku_matte": ("#4D6678", 0.46, 0.30),
+        "eye_red_matte": ("#7A2424", 0.72, 0.05),
+        "eye_gold_matte": ("#9E7D38", 0.70, 0.08),
+        "scar_matte": ("#6E4842", 0.88, 0.0),
     }
     for k, (hx, rough, met) in defaults.items():
         mats[k] = Material(k, hx, rough, met)
@@ -65,14 +70,28 @@ def make_materials(palette: dict) -> dict:
     return mats
 
 
+def add_r6_bevel_block(node: R6Node, mat: str, center, size, rot=(0, 0, 0), subdiv=3):
+    """Authentic Roblox R6 block with crisp layered beveled edges for higher visual craft."""
+    cx, cy, cz = center
+    sx, sy, sz = size
+    node.add_box(mat, (cx, cy, cz), (sx * 0.94, sy, sz * 0.94), rot=rot, subdiv=subdiv)
+    node.add_box(mat, (cx, cy, cz), (sx, sy * 0.92, sz * 0.88), rot=rot, subdiv=max(2, subdiv - 1))
+    node.add_box(mat, (cx, cy, cz), (sx * 0.88, sy * 0.92, sz), rot=rot, subdiv=max(2, subdiv - 1))
+
+
 def build_base_r6(cfg: dict, is_boss: bool = False):
-    """Builds a modular R6 character with feet grounded at Y=0 and facing -Z."""
+    """
+    Authentic Roblox R6 proportions (classic blocky silhouette):
+      - Legs:  1.0 x 2.0 x 1.0  (feet grounded at Y = 0)
+      - Torso: 2.0 x 2.0 x 1.0  (Y = 2.0 to 4.0)
+      - Arms:  1.0 x 2.0 x 1.0  (slight aggressive stance)
+      - Head:  1.25 x 1.2 x 1.2 (iconic Roblox cylindrical-blocky head, Y = 4.0 to 5.2)
+    Every character has a FIERCE, ANGRY, BATTLE-HARDENED face (zero smiling!).
+    """
     s = cfg.get("scale", 1.0)
-    # Detail multiplier to reliably hit 2500-5000 (enemies) and 6000-12000 (bosses)
-    sub = 5 if is_boss else 3
-    seg_h = 18 if is_boss else 12
-    ring_h = 12 if is_boss else 8
-    seg_c = 16 if is_boss else 10
+    sub = 4 if is_boss else 3
+    seg_h = 20 if is_boss else 14
+    seg_c = 16 if is_boss else 12
 
     mats = make_materials(cfg.get("palette", {}))
     body_mat = cfg.get("body_mat", "charcoal")
@@ -82,7 +101,9 @@ def build_base_r6(cfg: dict, is_boss: bool = False):
     head_mat = cfg.get("head_mat", "skin_warm")
     leg_mat = cfg.get("leg_mat", cloth_mat)
     arm_mat = cfg.get("arm_mat", cloth_mat)
-    arm_angle = cfg.get("arm_angle", 0.14)  # Slight A-pose
+    faction = cfg.get("faction", "SHINIGAMY")
+    feats = cfg.get("features", [])
+    arm_angle = cfg.get("arm_angle", 0.16 if is_boss else 0.12)
 
     Head = R6Node("Head")
     Torso = R6Node("Torso")
@@ -91,229 +112,281 @@ def build_base_r6(cfg: dict, is_boss: bool = False):
     LeftLeg = R6Node("LeftLeg")
     RightLeg = R6Node("RightLeg")
 
-    # Standard R6 proportions (feet at Y=0)
-    leg_h = 2.0 * s
-    leg_w = 0.95 * s
-    torso_h = 2.0 * s
-    torso_w = 2.0 * s
-    torso_d = 1.0 * s
-    arm_h = 1.95 * s
-    arm_w = 0.90 * s
-
-    # --- LEGS ---
-    for leg_node, sx in [(LeftLeg, -0.52 * s), (RightLeg, 0.52 * s)]:
-        leg_node.add_box(leg_mat, (sx, 1.0 * s, 0), (leg_w, leg_h, leg_w), subdiv=sub)
-        # Boots / sandals
-        leg_node.add_box("obsidian" if "hollow" in cfg.get("style", "") else "leather",
-                         (sx, 0.18 * s, -0.05 * s), (leg_w * 1.04, 0.36 * s, leg_w * 1.12), subdiv=2)
-        # Knee guard / wrap
-        leg_node.add_box(accent_mat, (sx, 1.05 * s, -0.46 * s), (leg_w * 0.78, 0.32 * s, 0.12 * s), subdiv=2)
+    # ============================================================
+    # 1) R6 LEGS (Y = 0.0 to 2.0)
+    # ============================================================
+    for leg_node, sx, side in [(LeftLeg, -0.52 * s, -1), (RightLeg, 0.52 * s, 1)]:
+        # Main R6 leg block
+        add_r6_bevel_block(leg_node, leg_mat, (sx, 1.02 * s, 0), (0.98 * s, 1.98 * s, 0.98 * s), subdiv=sub)
+        # Heavy combat boot
+        boot_mat = "obsidian" if faction in ("HOLLOV", "KUINCY") else "leather"
+        leg_node.add_box(boot_mat, (sx, 0.22 * s, -0.06 * s), (1.06 * s, 0.44 * s, 1.16 * s), subdiv=2)
+        leg_node.add_box(accent_mat, (sx, 0.42 * s, -0.04 * s), (1.08 * s, 0.12 * s, 1.12 * s), subdiv=2)
+        # Armored greave / shin plate
+        leg_node.add_box(accent_mat, (sx, 0.92 * s, -0.49 * s), (0.82 * s, 0.72 * s, 0.12 * s), subdiv=2)
+        # Knee guard angled forward
+        leg_node.add_box(trim_mat if is_boss else accent_mat, (sx, 1.28 * s, -0.52 * s), (0.68 * s, 0.26 * s, 0.14 * s), subdiv=2)
         if is_boss:
-            leg_node.add_box(trim_mat, (sx, 0.52 * s, 0), (leg_w * 1.06, 0.14 * s, leg_w * 1.06), subdiv=2)
-            leg_node.add_box(accent_mat, (sx, 1.48 * s, -0.48 * s), (leg_w * 0.85, 0.42 * s, 0.14 * s), subdiv=2)
+            # Thigh armor band
+            leg_node.add_box(accent_mat, (sx, 1.72 * s, -0.48 * s), (0.86 * s, 0.24 * s, 0.12 * s), subdiv=2)
+            # Side strap buckle
+            leg_node.add_box("gold_tarnished" if faction == "KUINCY" else "bronze",
+                             (sx + side * 0.50 * s, 1.02 * s, 0), (0.08 * s, 0.28 * s, 0.28 * s))
 
-    # --- TORSO ---
-    Torso.add_box(cloth_mat, (0, 3.0 * s, 0), (torso_w, torso_h, torso_d), subdiv=sub + (1 if is_boss else 0))
-    # Obi / Waist Belt
-    Torso.add_box(cfg.get("belt_mat", trim_mat), (0, 2.22 * s, 0), (torso_w * 1.06, 0.34 * s, torso_d * 1.08), subdiv=sub)
-    # Collar / Lapel
-    Torso.add_box(trim_mat, (0, 3.92 * s, -0.02 * s), (torso_w * 0.72, 0.24 * s, torso_d * 1.06), subdiv=2)
-    # Chest sash / front emblem
-    Torso.add_box(trim_mat, (0, 3.25 * s, -0.52 * s), (0.34 * s, 1.05 * s, 0.08 * s), rot=(0, 0, 0.22), subdiv=2)
-    Torso.add_box(trim_mat, (0, 3.25 * s, -0.52 * s), (0.34 * s, 1.05 * s, 0.08 * s), rot=(0, 0, -0.22), subdiv=2)
+    # ============================================================
+    # 2) R6 TORSO (Y = 2.0 to 4.0)
+    # ============================================================
+    add_r6_bevel_block(Torso, cloth_mat, (0, 3.0 * s, 0), (2.02 * s, 2.0 * s, 1.04 * s), subdiv=sub)
+    # Layered waist obi / belt + central buckle
+    Torso.add_box(cfg.get("belt_mat", trim_mat), (0, 2.24 * s, 0), (2.14 * s, 0.36 * s, 1.14 * s), subdiv=sub)
+    Torso.add_box(accent_mat, (0, 2.24 * s, -0.58 * s), (0.52 * s, 0.38 * s, 0.12 * s), subdiv=2)
+    # Tassets / armored waist flaps (gives powerful samurai silhouette)
+    for sx in (-0.72 * s, 0.72 * s):
+        Torso.add_box(cloth_mat, (sx, 1.88 * s, -0.44 * s), (0.68 * s, 0.46 * s, 0.16 * s), rot=(-0.18, 0, 0), subdiv=2)
+        Torso.add_box(trim_mat, (sx, 1.66 * s, -0.48 * s), (0.70 * s, 0.10 * s, 0.18 * s), rot=(-0.18, 0, 0))
+    # High samurai collar
+    Torso.add_box(trim_mat, (0, 3.98 * s, 0.08 * s), (1.42 * s, 0.34 * s, 1.16 * s), subdiv=2)
+    Torso.add_box(cloth_mat, (0, 4.02 * s, 0.22 * s), (1.30 * s, 0.38 * s, 0.76 * s), subdiv=2)
+    # Crossed chest lapels / samurai harness
+    Torso.add_box(trim_mat, (-0.34 * s, 3.22 * s, -0.53 * s), (0.30 * s, 1.24 * s, 0.10 * s), rot=(0, 0, 0.28), subdiv=2)
+    Torso.add_box(trim_mat, (0.34 * s, 3.22 * s, -0.53 * s), (0.30 * s, 1.24 * s, 0.10 * s), rot=(0, 0, -0.28), subdiv=2)
+    # Sternum / chest armor plate on bosses and armored enemies
+    if is_boss or cfg.get("pauldrons"):
+        Torso.add_box(accent_mat, (0, 3.38 * s, -0.56 * s), (1.48 * s, 0.62 * s, 0.14 * s), subdiv=2)
+        Torso.add_box(trim_mat, (0, 3.66 * s, -0.58 * s), (1.56 * s, 0.12 * s, 0.16 * s))
 
-    # --- ARMS (Slight A-Pose) ---
+    # ============================================================
+    # 3) R6 ARMS (Aggressive stance, slight outward angle + forward ready)
+    # ============================================================
     for arm_node, side in [(LeftArm, -1), (RightArm, 1)]:
-        ax = side * (1.52 * s)
-        arm_node.add_box(arm_mat, (ax, 3.05 * s, 0), (arm_w, arm_h, arm_w), rot=(0, 0, side * arm_angle), subdiv=sub)
-        # Hand / Gauntlet
-        hx = side * (1.52 * s + math.sin(arm_angle) * 0.85 * s)
-        hy = 2.18 * s
-        arm_node.add_box(head_mat if not cfg.get("gloved") else "obsidian",
-                         (hx, hy, 0), (arm_w * 0.86, 0.36 * s, arm_w * 0.86), subdiv=2)
-        # Forearm bracer
-        arm_node.add_box(accent_mat,
-                         (side * (1.52 * s + math.sin(arm_angle) * 0.45 * s), 2.58 * s, 0),
-                         (arm_w * 1.04, 0.48 * s, arm_w * 1.04), rot=(0, 0, side * arm_angle), subdiv=2)
-        # Shoulder pad / pauldron if requested
-        if cfg.get("pauldrons"):
+        ax = side * (1.54 * s)
+        # Main R6 arm block
+        add_r6_bevel_block(arm_node, arm_mat, (ax, 3.04 * s, -0.04 * s),
+                           (0.96 * s, 1.94 * s, 0.96 * s), rot=(0.06, 0, side * arm_angle), subdiv=sub)
+        # Elbow armor / sleeve wrap
+        ex = side * (1.54 * s + math.sin(arm_angle) * 0.18 * s)
+        arm_node.add_box(trim_mat, (ex, 3.00 * s, -0.04 * s),
+                         (1.04 * s, 0.18 * s, 1.04 * s), rot=(0.06, 0, side * arm_angle), subdiv=2)
+        # Armored forearm bracer
+        fx = side * (1.54 * s + math.sin(arm_angle) * 0.48 * s)
+        arm_node.add_box(accent_mat, (fx, 2.52 * s, -0.06 * s),
+                         (1.08 * s, 0.54 * s, 1.08 * s), rot=(0.06, 0, side * arm_angle), subdiv=2)
+        # Clenched fist / gauntlet (never open/friendly)
+        hx = side * (1.54 * s + math.sin(arm_angle) * 0.88 * s)
+        hand_mat = "obsidian" if (cfg.get("gloved") or faction == "HOLLOV") else head_mat
+        arm_node.add_box(hand_mat, (hx, 2.12 * s, -0.08 * s), (0.88 * s, 0.38 * s, 0.90 * s), subdiv=2)
+        # Knuckle ridge
+        arm_node.add_box(accent_mat, (hx, 2.02 * s, -0.52 * s), (0.78 * s, 0.14 * s, 0.10 * s))
+        # Pauldrons / layered samurai shoulder guards
+        if cfg.get("pauldrons") or is_boss:
             p_mat = cfg.get("pauldron_mat", accent_mat)
-            arm_node.add_box(p_mat, (side * 1.56 * s, 3.92 * s, 0), (1.12 * s, 0.42 * s, 1.18 * s),
-                             rot=(0, 0, -side * 0.25), subdiv=3 if is_boss else 2)
+            arm_node.add_box(p_mat, (side * 1.62 * s, 3.88 * s, 0),
+                             (1.18 * s, 0.44 * s, 1.24 * s), rot=(0, 0, -side * 0.28), subdiv=2)
+            arm_node.add_box(trim_mat, (side * 1.72 * s, 4.10 * s, 0),
+                             (1.04 * s, 0.14 * s, 1.18 * s), rot=(0, 0, -side * 0.28))
             if is_boss:
-                arm_node.add_box(trim_mat, (side * 1.62 * s, 4.14 * s, 0), (1.02 * s, 0.14 * s, 1.12 * s),
-                                 rot=(0, 0, -side * 0.25), subdiv=2)
+                # Secondary spiked shoulder rim
+                arm_node.add_cone(p_mat, (side * 2.12 * s, 4.22 * s, 0),
+                                  0.18 * s, 0.52 * s, segs=6, rot=(0, 0, -side * 0.65))
 
-    # --- HEAD ---
-    Head.add_sphere(head_mat, (0, 4.62 * s, 0), (0.62 * s, 0.65 * s, 0.62 * s), segs=seg_h, rings=ring_h)
-    # Eyes (strictly matte dark slits - zero emission)
-    Head.add_box("obsidian", (-0.20 * s, 4.66 * s, -0.57 * s), (0.16 * s, 0.06 * s, 0.06 * s))
-    Head.add_box("obsidian", (0.20 * s, 4.66 * s, -0.57 * s), (0.16 * s, 0.06 * s, 0.06 * s))
+    # ============================================================
+    # 4) ICONIC ROBLOX R6 HEAD + FIERCE / ANGRY FACE
+    # ============================================================
+    # Classic R6 cylindrical head with slight bevel (clean, unmistakable Roblox R6 silhouette)
+    Head.add_cylinder(head_mat, (0, 4.62 * s, 0), 0.64 * s, 0.64 * s, 1.16 * s, segments=seg_h, rings=2)
+    Head.add_cylinder(head_mat, (0, 5.20 * s, 0), 0.64 * s, 0.54 * s, 0.14 * s, segments=seg_h, rings=1)
+    Head.add_cylinder(head_mat, (0, 4.04 * s, 0), 0.54 * s, 0.64 * s, 0.14 * s, segments=seg_h, rings=1)
 
-    # --- FEATURE MODIFIERS ---
-    feats = cfg.get("features", [])
+    # Neck guard / shadow under chin
+    Head.add_cylinder("obsidian", (0, 4.00 * s, 0), 0.42 * s, 0.42 * s, 0.18 * s, segments=12)
 
+    # FIERCE, MENACING EXPRESSION (Zero smiling!)
+    eye_mat = "eye_red_matte" if faction == "HOLLOV" else ("eye_gold_matte" if faction == "KUINCY" else "obsidian")
+    # Deep recessed dark eye sockets
+    Head.add_box("obsidian", (-0.23 * s, 4.64 * s, -0.59 * s), (0.26 * s, 0.14 * s, 0.10 * s), rot=(0, 0, -0.22))
+    Head.add_box("obsidian", (0.23 * s, 4.64 * s, -0.59 * s), (0.26 * s, 0.14 * s, 0.10 * s), rot=(0, 0, 0.22))
+    # Narrow fierce glare slits inside sockets (strictly matte!)
+    Head.add_box(eye_mat, (-0.22 * s, 4.63 * s, -0.64 * s), (0.16 * s, 0.05 * s, 0.04 * s), rot=(0, 0, -0.24))
+    Head.add_box(eye_mat, (0.22 * s, 4.63 * s, -0.64 * s), (0.16 * s, 0.05 * s, 0.04 * s), rot=(0, 0, 0.24))
+    # Heavy angry furrowed brows (angled sharply inward downward = fierce/angry!)
+    Head.add_box("charcoal", (-0.24 * s, 4.78 * s, -0.63 * s), (0.34 * s, 0.09 * s, 0.10 * s), rot=(0, 0, -0.36))
+    Head.add_box("charcoal", (0.24 * s, 4.78 * s, -0.63 * s), (0.34 * s, 0.09 * s, 0.10 * s), rot=(0, 0, 0.36))
+    # Grim frowning / clenched jaw mouth (NEVER smiling)
+    Head.add_box("obsidian", (0, 4.32 * s, -0.61 * s), (0.38 * s, 0.07 * s, 0.08 * s))
+    Head.add_box("obsidian", (-0.18 * s, 4.28 * s, -0.61 * s), (0.08 * s, 0.08 * s, 0.08 * s), rot=(0, 0, 0.45))
+    Head.add_box("obsidian", (0.18 * s, 4.28 * s, -0.61 * s), (0.08 * s, 0.08 * s, 0.08 * s), rot=(0, 0, -0.45))
+    # Clenched grim teeth lines on Hollows/Bosses
+    if is_boss or faction == "HOLLOV":
+        Head.add_box("bone", (0, 4.32 * s, -0.65 * s), (0.28 * s, 0.04 * s, 0.03 * s))
+        Head.add_box("scar_matte", (-0.28 * s, 4.52 * s, -0.61 * s), (0.04 * s, 0.34 * s, 0.04 * s), rot=(0, 0, 0.25))
+
+    # ============================================================
+    # 5) CHARACTER-SPECIFIC SCULPTED FEATURES
+    # ============================================================
     if "mask_hollow" in feats:
-        Head.add_sphere("bone", (0, 4.62 * s, -0.14 * s), (0.58 * s, 0.64 * s, 0.56 * s), segs=seg_h, rings=ring_h)
-        Head.add_box("obsidian", (-0.20 * s, 4.66 * s, -0.66 * s), (0.18 * s, 0.10 * s, 0.08 * s))
-        Head.add_box("obsidian", (0.20 * s, 4.66 * s, -0.66 * s), (0.18 * s, 0.10 * s, 0.08 * s))
-        Head.add_box("bone_dark", (0, 4.30 * s, -0.58 * s), (0.48 * s, 0.18 * s, 0.14 * s), subdiv=2)
+        # Aggressive sculpted skull mask covering front of R6 head
+        Head.add_box("bone", (0, 4.66 * s, -0.34 * s), (1.16 * s, 1.08 * s, 0.68 * s), subdiv=3)
+        # Cheekbone ridges
+        Head.add_box("bone_dark", (-0.42 * s, 4.46 * s, -0.64 * s), (0.34 * s, 0.24 * s, 0.18 * s), rot=(0, 0.28, -0.22))
+        Head.add_box("bone_dark", (0.42 * s, 4.46 * s, -0.64 * s), (0.34 * s, 0.24 * s, 0.18 * s), rot=(0, -0.28, 0.22))
+        # Hollow angry triangular eye voids
+        Head.add_box("obsidian", (-0.26 * s, 4.70 * s, -0.69 * s), (0.26 * s, 0.18 * s, 0.08 * s), rot=(0, 0, -0.32))
+        Head.add_box("obsidian", (0.26 * s, 4.70 * s, -0.69 * s), (0.26 * s, 0.18 * s, 0.08 * s), rot=(0, 0, 0.32))
+        # Jagged fanged jaw
+        Head.add_box("obsidian", (0, 4.30 * s, -0.68 * s), (0.64 * s, 0.16 * s, 0.10 * s))
+        for fx in (-0.20 * s, -0.07 * s, 0.07 * s, 0.20 * s):
+            Head.add_cone("bone", (fx, 4.35 * s, -0.71 * s), 0.055 * s, 0.15 * s, segs=5, rot=(math.pi, 0, 0))
 
     if "mask_long" in feats:
-        Head.add_cylinder("bone", (0, 4.58 * s, -0.78 * s), 0.14 * s, 0.42 * s, 0.95 * s, segments=seg_c, rot=(math.pi * 0.46, 0, 0), rings=3)
+        Head.add_cylinder("bone", (0, 4.60 * s, -0.92 * s), 0.12 * s, 0.44 * s, 0.96 * s,
+                          segments=seg_c, rot=(math.pi * 0.48, 0, 0), rings=3)
+        Head.add_box("bone_dark", (0, 4.74 * s, -0.92 * s), (0.14 * s, 0.16 * s, 0.88 * s))
 
     if "mask_jaw" in feats:
-        Head.add_box("bone", (0.28 * s, 4.38 * s, -0.44 * s), (0.36 * s, 0.24 * s, 0.34 * s), rot=(0, -0.45, 0.15), subdiv=2)
+        Head.add_box("bone", (0.34 * s, 4.34 * s, -0.44 * s), (0.44 * s, 0.28 * s, 0.42 * s),
+                     rot=(0, -0.45, 0.18), subdiv=2)
+        for tx in (0.24 * s, 0.36 * s, 0.48 * s):
+            Head.add_cone("bone", (tx, 4.44 * s, -0.60 * s), 0.045 * s, 0.14 * s, segs=5)
 
     if "mask_half" in feats:
-        Head.add_box("bone", (0, 4.38 * s, -0.52 * s), (0.76 * s, 0.28 * s, 0.28 * s), subdiv=2)
+        Head.add_box("bone", (0, 4.32 * s, -0.48 * s), (1.06 * s, 0.32 * s, 0.38 * s), subdiv=2)
+        Head.add_box("obsidian", (0, 4.32 * s, -0.67 * s), (0.76 * s, 0.08 * s, 0.04 * s))
 
     if "horns_curved" in feats:
-        Head.add_curved_horn(cfg.get("horn_mat", "bone"), (-0.38 * s, 5.05 * s, -0.10 * s), 0.85 * s, 0.12 * s, (-0.8, 0.9, -0.1), segs=8, steps=6)
-        Head.add_curved_horn(cfg.get("horn_mat", "bone"), (0.38 * s, 5.05 * s, -0.10 * s), 0.85 * s, 0.12 * s, (0.8, 0.9, -0.1), segs=8, steps=6)
+        hmat = cfg.get("horn_mat", "bone")
+        Head.add_curved_horn(hmat, (-0.42 * s, 5.12 * s, -0.10 * s), 0.98 * s, 0.14 * s, (-0.85, 0.95, -0.15), segs=8, steps=6)
+        Head.add_curved_horn(hmat, (0.42 * s, 5.12 * s, -0.10 * s), 0.98 * s, 0.14 * s, (0.85, 0.95, -0.15), segs=8, steps=6)
 
     if "antlers" in feats:
         for side in (-1, 1):
-            Head.add_curved_horn("bone", (side * 0.32 * s, 5.10 * s, 0), 1.35 * s, 0.10 * s, (side * 0.7, 1.0, 0.05), segs=8, steps=7)
-            Head.add_curved_horn("bone_dark", (side * 0.65 * s, 5.55 * s, 0), 0.65 * s, 0.06 * s, (side * 0.9, 0.6, -0.2), segs=6, steps=5)
-            Head.add_curved_horn("bone_dark", (side * 0.52 * s, 5.85 * s, 0.1 * s), 0.55 * s, 0.05 * s, (side * 0.3, 1.0, 0.2), segs=6, steps=4)
+            Head.add_curved_horn("bone", (side * 0.38 * s, 5.18 * s, 0), 1.48 * s, 0.12 * s, (side * 0.72, 1.0, 0.05), segs=8, steps=7)
+            Head.add_curved_horn("bone_dark", (side * 0.74 * s, 5.66 * s, 0), 0.72 * s, 0.07 * s, (side * 0.9, 0.6, -0.2), segs=6, steps=5)
+            Head.add_curved_horn("bone_dark", (side * 0.56 * s, 5.96 * s, 0.12 * s), 0.62 * s, 0.06 * s, (side * 0.3, 1.0, 0.2), segs=6, steps=4)
 
     if "hair_spiky" in feats:
         hmat = cfg.get("hair_mat", "charcoal")
-        for i in range(9 if is_boss else 6):
-            ang = -1.2 + (2.4 * i / max(1, (8 if is_boss else 5)))
-            Head.add_cone(hmat, (math.sin(ang) * 0.42 * s, 5.18 * s, math.cos(ang) * 0.30 * s),
-                          0.20 * s, 0.62 * s, segs=8, rot=(0.45, ang, -ang * 0.4))
+        # Dense anime hair cap + sharp aggressive spikes
+        Head.add_cylinder(hmat, (0, 5.06 * s, 0.06 * s), 0.70 * s, 0.64 * s, 0.42 * s, segments=14, rings=2)
+        for i in range(9 if is_boss else 7):
+            ang = -1.35 + (2.7 * i / max(1, (8 if is_boss else 6)))
+            Head.add_cone(hmat, (math.sin(ang) * 0.48 * s, 5.28 * s, math.cos(ang) * 0.34 * s),
+                          0.22 * s, 0.74 * s, segs=7, rot=(0.52, ang, -ang * 0.48))
 
     if "hair_topknot" in feats:
-        Head.add_cylinder("charcoal", (0, 5.25 * s, 0.08 * s), 0.24 * s, 0.18 * s, 0.42 * s, segments=12, rings=2)
-        Head.add_box("crimson_matte", (0, 4.92 * s, 0), (1.30 * s, 0.16 * s, 1.30 * s), subdiv=2)
+        Head.add_cylinder("charcoal", (0, 5.34 * s, 0.10 * s), 0.26 * s, 0.18 * s, 0.46 * s, segments=12, rings=2)
+        Head.add_box("crimson_matte", (0, 4.96 * s, 0), (1.36 * s, 0.18 * s, 1.36 * s), subdiv=2)
 
     if "crown" in feats:
         cmat = cfg.get("crown_mat", "gold_tarnished")
-        Head.add_cylinder(cmat, (0, 5.18 * s, 0), 0.56 * s, 0.62 * s, 0.28 * s, segments=16, rings=2)
-        for i in range(6):
-            a = 2 * math.pi * i / 6
-            Head.add_cone(cmat, (math.cos(a) * 0.56 * s, 5.46 * s, math.sin(a) * 0.56 * s), 0.11 * s, 0.38 * s, segs=6)
+        Head.add_cylinder(cmat, (0, 5.24 * s, 0), 0.64 * s, 0.70 * s, 0.30 * s, segments=16, rings=2)
+        for i in range(7):
+            a = 2 * math.pi * i / 7
+            Head.add_cone(cmat, (math.cos(a) * 0.64 * s, 5.58 * s, math.sin(a) * 0.64 * s), 0.12 * s, 0.48 * s, segs=6)
 
     if "helmet_cap" in feats:
-        Head.add_cylinder(cloth_mat, (0, 5.08 * s, 0), 0.66 * s, 0.60 * s, 0.32 * s, segments=14, rings=2)
-        Head.add_box("obsidian", (0, 4.92 * s, -0.52 * s), (1.05 * s, 0.08 * s, 0.42 * s))
+        Head.add_cylinder(cloth_mat, (0, 5.14 * s, 0), 0.72 * s, 0.66 * s, 0.36 * s, segments=14, rings=2)
+        Head.add_box("obsidian", (0, 4.96 * s, -0.58 * s), (1.16 * s, 0.10 * s, 0.48 * s))
 
     if "eyepatch" in feats:
-        Head.add_box("obsidian", (0.24 * s, 4.66 * s, -0.58 * s), (0.30 * s, 0.24 * s, 0.12 * s))
-        Head.add_cylinder("leather", (0, 4.70 * s, 0), 0.63 * s, 0.63 * s, 0.08 * s, segments=16, rot=(0.15, 0, 0.22))
+        Head.add_box("obsidian", (0.26 * s, 4.66 * s, -0.64 * s), (0.34 * s, 0.26 * s, 0.12 * s))
+        Head.add_cylinder("leather", (0, 4.72 * s, 0), 0.67 * s, 0.67 * s, 0.09 * s, segments=16, rot=(0.16, 0, 0.24))
 
     if "ribs" in feats:
         for i in range(4):
-            y = (2.68 + i * 0.30) * s
-            Torso.add_box("bone", (0, y, -0.54 * s), (1.72 * s, 0.11 * s, 0.16 * s), subdiv=2)
-            Torso.add_box("bone_dark", (0, y, 0.54 * s), (1.20 * s, 0.12 * s, 0.18 * s), subdiv=2)
+            y = (2.62 + i * 0.32) * s
+            Torso.add_box("bone", (0, y, -0.56 * s), (1.84 * s, 0.12 * s, 0.18 * s), subdiv=2)
+            Torso.add_box("bone_dark", (0, y, 0.56 * s), (1.36 * s, 0.12 * s, 0.20 * s), subdiv=2)
 
     if "back_spines" in feats:
         for i in range(5):
-            y = (2.6 + i * 0.36) * s
-            Torso.add_cone("bone", (0, y, 0.72 * s), 0.13 * s, 0.58 * s, segs=7, rot=(1.15, 0, 0))
+            y = (2.55 + i * 0.38) * s
+            Torso.add_cone("bone", (0, y, 0.74 * s), 0.14 * s, 0.68 * s, segs=7, rot=(1.18, 0, 0))
 
     if "cloak" in feats:
         cmat = cfg.get("cloak_mat", cloth_mat)
-        # Thick sculpted cape on back (+Z)
-        Torso.add_box(cmat, (0, 2.55 * s, 0.62 * s), (2.25 * s, 2.95 * s, 0.16 * s), rot=(0.12, 0, 0), subdiv=sub)
-        Torso.add_box(trim_mat, (0, 1.12 * s, 0.78 * s), (2.30 * s, 0.22 * s, 0.18 * s), subdiv=2)
+        Torso.add_box(cmat, (0, 2.52 * s, 0.64 * s), (2.34 * s, 3.05 * s, 0.16 * s), rot=(0.14, 0, 0), subdiv=sub)
+        Torso.add_box(trim_mat, (0, 1.06 * s, 0.82 * s), (2.38 * s, 0.24 * s, 0.18 * s), subdiv=2)
 
     if "haori" in feats:
-        Torso.add_box("white_cloth", (0, 2.75 * s, 0.58 * s), (2.20 * s, 2.45 * s, 0.14 * s), rot=(0.08, 0, 0), subdiv=sub)
-        for sx in (-0.98 * s, 0.98 * s):
-            Torso.add_box("white_cloth", (sx, 2.75 * s, -0.02 * s), (0.34 * s, 2.42 * s, 1.12 * s), subdiv=2)
+        Torso.add_box("white_cloth", (0, 2.72 * s, 0.60 * s), (2.28 * s, 2.52 * s, 0.14 * s), rot=(0.10, 0, 0), subdiv=sub)
+        for sx in (-1.02 * s, 1.02 * s):
+            Torso.add_box("white_cloth", (sx, 2.72 * s, -0.02 * s), (0.36 * s, 2.48 * s, 1.18 * s), subdiv=2)
 
     if "scarf" in feats:
         smat = cfg.get("scarf_mat", "grey_cloth")
-        Torso.add_cylinder(smat, (0, 4.02 * s, 0), 0.78 * s, 0.84 * s, 0.38 * s, segments=16, rings=2)
-        Torso.add_box(smat, (0.28 * s, 2.95 * s, 0.66 * s), (0.48 * s, 1.85 * s, 0.14 * s), rot=(0.16, 0, 0.12), subdiv=3)
+        Torso.add_cylinder(smat, (0, 4.04 * s, 0), 0.82 * s, 0.88 * s, 0.42 * s, segments=16, rings=2)
+        Torso.add_box(smat, (0.30 * s, 2.92 * s, 0.68 * s), (0.52 * s, 1.92 * s, 0.14 * s), rot=(0.18, 0, 0.14), subdiv=3)
 
     if "wings_bat" in feats:
         wmat = cfg.get("wing_mat", "charcoal")
-        Torso.add_wing_panel(wmat, (-0.35 * s, 3.65 * s, 0.52 * s), -1, span=1.95 * s, height=1.65 * s, thickness=0.07 * s, folds=6)
-        Torso.add_wing_panel(wmat, (0.35 * s, 3.65 * s, 0.52 * s), 1, span=1.95 * s, height=1.65 * s, thickness=0.07 * s, folds=6)
+        Torso.add_wing_panel(wmat, (-0.35 * s, 3.68 * s, 0.54 * s), -1, span=2.10 * s, height=1.78 * s, thickness=0.07 * s, folds=6)
+        Torso.add_wing_panel(wmat, (0.35 * s, 3.68 * s, 0.54 * s), 1, span=2.10 * s, height=1.78 * s, thickness=0.07 * s, folds=6)
 
     if "wings_ivory" in feats:
-        Torso.add_wing_panel("ivory", (-0.35 * s, 3.70 * s, 0.55 * s), -1, span=1.75 * s, height=1.55 * s, thickness=0.09 * s, folds=6)
-        Torso.add_wing_panel("ivory", (0.35 * s, 3.70 * s, 0.55 * s), 1, span=1.75 * s, height=1.55 * s, thickness=0.09 * s, folds=6)
+        Torso.add_wing_panel("ivory", (-0.35 * s, 3.74 * s, 0.58 * s), -1, span=1.90 * s, height=1.65 * s, thickness=0.09 * s, folds=6)
+        Torso.add_wing_panel("ivory", (0.35 * s, 3.74 * s, 0.58 * s), 1, span=1.90 * s, height=1.65 * s, thickness=0.09 * s, folds=6)
 
     if "hogyoku" in feats:
-        Torso.add_box("obsidian", (0, 3.35 * s, -0.56 * s), (0.48 * s, 0.48 * s, 0.12 * s), rot=(0, 0, 0.785), subdiv=2)
-        Torso.add_sphere("hogyoku_matte", (0, 3.35 * s, -0.60 * s), (0.16 * s, 0.16 * s, 0.16 * s), segs=12, rings=8)
+        Torso.add_box("obsidian", (0, 3.38 * s, -0.60 * s), (0.52 * s, 0.52 * s, 0.14 * s), rot=(0, 0, 0.785), subdiv=2)
+        Torso.add_sphere("hogyoku_matte", (0, 3.38 * s, -0.66 * s), (0.17 * s, 0.17 * s, 0.17 * s), segs=12, rings=8)
 
     if "cross_emblem" in feats:
-        Torso.add_box("gold_tarnished", (0, 3.35 * s, -0.56 * s), (0.14 * s, 0.85 * s, 0.08 * s))
-        Torso.add_box("gold_tarnished", (0, 3.45 * s, -0.56 * s), (0.62 * s, 0.14 * s, 0.08 * s))
+        Torso.add_box("gold_tarnished", (0, 3.38 * s, -0.60 * s), (0.14 * s, 0.90 * s, 0.08 * s))
+        Torso.add_box("gold_tarnished", (0, 3.48 * s, -0.60 * s), (0.66 * s, 0.14 * s, 0.08 * s))
 
     nodes = [Head, Torso, LeftArm, RightArm, LeftLeg, RightLeg]
     return nodes, mats
 
 
 def build_weapon(wtype: str, mats: dict, is_boss: bool = False) -> R6Node:
-    """Creates a standalone weapon mesh (≤800 tris enemy, ≤1500 tris boss)."""
     W = R6Node("Weapon")
     blade_mat = "steel" if not is_boss else "silver_matte"
     guard_mat = "gold_tarnished" if is_boss else "iron"
 
     if wtype == "katana":
-        W.add_cylinder("leather", (0, 0.45, 0), 0.06, 0.06, 0.90, segments=10, rings=2)
-        W.add_cylinder(guard_mat, (0, 0.92, 0), 0.22, 0.22, 0.06, segments=12)
-        W.add_box(blade_mat, (0, 2.55, 0), (0.05, 3.25, 0.14), subdiv=3 if is_boss else 2)
-        W.add_cone(blade_mat, (0, 4.30, 0), 0.09, 0.30, segs=6)
-
+        W.add_cylinder("leather", (0, 0.45, 0), 0.065, 0.065, 0.92, segments=10, rings=2)
+        W.add_cylinder(guard_mat, (0, 0.94, 0), 0.24, 0.24, 0.07, segments=12)
+        W.add_box(blade_mat, (0, 2.60, 0), (0.06, 3.32, 0.16), subdiv=3 if is_boss else 2)
+        W.add_cone(blade_mat, (0, 4.40, 0), 0.10, 0.34, segs=6)
     elif wtype == "odachi":
-        W.add_cylinder("leather", (0, 0.65, 0), 0.065, 0.065, 1.30, segments=10, rings=2)
-        W.add_cylinder(guard_mat, (0, 1.32, 0), 0.26, 0.26, 0.07, segments=12)
-        W.add_box("slate", (0, 3.55, 0), (0.06, 4.45, 0.18), subdiv=4 if is_boss else 2)
-        W.add_cone("slate", (0, 5.95, 0), 0.12, 0.38, segs=6)
-
+        W.add_cylinder("leather", (0, 0.65, 0), 0.07, 0.07, 1.32, segments=10, rings=2)
+        W.add_cylinder(guard_mat, (0, 1.34, 0), 0.28, 0.28, 0.08, segments=12)
+        W.add_box("slate", (0, 3.60, 0), (0.07, 4.52, 0.20), subdiv=4 if is_boss else 2)
+        W.add_cone("slate", (0, 6.02, 0), 0.13, 0.42, segs=6)
     elif wtype == "greatsword":
-        W.add_cylinder("leather", (0, 0.60, 0), 0.08, 0.08, 1.20, segments=10, rings=2)
-        W.add_box(guard_mat, (0, 1.24, 0), (1.15, 0.18, 0.24), subdiv=2)
-        W.add_box("obsidian", (0, 3.25, 0), (0.52, 3.90, 0.12), subdiv=4 if is_boss else 2)
-        W.add_box("bronze", (0, 3.00, 0), (0.14, 3.10, 0.16), subdiv=2)
-        W.add_cone("obsidian", (0, 5.48, 0), 0.26, 0.60, segs=6)
-
+        W.add_cylinder("leather", (0, 0.60, 0), 0.09, 0.09, 1.22, segments=10, rings=2)
+        W.add_box(guard_mat, (0, 1.26, 0), (1.22, 0.20, 0.26), subdiv=2)
+        W.add_box("obsidian", (0, 3.30, 0), (0.56, 3.96, 0.14), subdiv=4 if is_boss else 2)
+        W.add_box("bronze", (0, 3.05, 0), (0.16, 3.16, 0.18), subdiv=2)
+        W.add_cone("obsidian", (0, 5.56, 0), 0.28, 0.64, segs=6)
     elif wtype == "bone_blade":
-        W.add_cylinder("bone_dark", (0, 0.45, 0), 0.08, 0.08, 0.90, segments=8)
-        W.add_box("bone", (0, 2.25, 0), (0.10, 2.85, 0.34), subdiv=3)
+        W.add_cylinder("bone_dark", (0, 0.45, 0), 0.085, 0.085, 0.92, segments=8)
+        W.add_box("bone", (0, 2.30, 0), (0.12, 2.92, 0.38), subdiv=3)
         for i in range(4):
-            W.add_cone("bone", (0, 1.35 + i * 0.55, -0.22), 0.08, 0.28, segs=6, rot=(-1.2, 0, 0))
-
+            W.add_cone("bone", (0, 1.35 + i * 0.58, -0.24), 0.09, 0.32, segs=6, rot=(-1.2, 0, 0))
     elif wtype == "bone_cleaver":
-        W.add_cylinder("wood_dark", (0, 0.60, 0), 0.10, 0.10, 1.20, segments=10)
-        W.add_box("bone", (0, 2.45, -0.10), (0.14, 2.75, 0.85), subdiv=4)
-        W.add_box("bone_dark", (0, 2.45, 0.28), (0.18, 2.80, 0.18), subdiv=2)
-
+        W.add_cylinder("wood_dark", (0, 0.60, 0), 0.11, 0.11, 1.22, segments=10)
+        W.add_box("bone", (0, 2.48, -0.10), (0.16, 2.82, 0.90), subdiv=4)
+        W.add_box("bone_dark", (0, 2.48, 0.30), (0.20, 2.88, 0.20), subdiv=2)
     elif wtype == "twin_axes":
-        for ox in (-0.55, 0.55):
-            W.add_cylinder("wood_dark", (ox, 1.75, 0), 0.09, 0.08, 3.50, segments=10, rings=2)
-            W.add_box("iron", (ox, 2.85, -0.45), (0.12, 1.35, 0.95), subdiv=3)
-            W.add_box("bronze", (ox, 2.85, 0), (0.26, 0.45, 0.32), subdiv=2)
-
+        for ox in (-0.58, 0.58):
+            W.add_cylinder("wood_dark", (ox, 1.75, 0), 0.095, 0.085, 3.55, segments=10, rings=2)
+            W.add_box("iron", (ox, 2.88, -0.46), (0.14, 1.40, 1.00), subdiv=3)
+            W.add_box("bronze", (ox, 2.88, 0), (0.28, 0.48, 0.34), subdiv=2)
     elif wtype == "spear":
-        W.add_cylinder("green_steel", (0, 2.15, 0), 0.055, 0.055, 4.30, segments=10, rings=3)
-        W.add_cone("green_steel", (0, 4.72, 0), 0.16, 0.92, segs=8)
-
+        W.add_cylinder("green_steel", (0, 2.15, 0), 0.06, 0.06, 4.35, segments=10, rings=3)
+        W.add_cone("green_steel", (0, 4.78, 0), 0.18, 0.96, segs=8)
     elif wtype == "skull_staff":
-        W.add_cylinder("wood_dark", (0, 1.85, 0), 0.075, 0.065, 3.70, segments=10, rings=3)
-        W.add_sphere("bone", (0, 3.85, 0), (0.28, 0.32, 0.28), segs=12, rings=8)
-        W.add_curved_horn("bone_dark", (-0.18, 4.05, 0), 0.45, 0.06, (-0.7, 0.9, 0), segs=6, steps=4)
-        W.add_curved_horn("bone_dark", (0.18, 4.05, 0), 0.45, 0.06, (0.7, 0.9, 0), segs=6, steps=4)
-
-    else:  # clawed_gauntlet / default blade
-        W.add_cylinder("iron", (0, 0.40, 0), 0.07, 0.07, 0.80, segments=8)
-        W.add_box("slate", (0, 1.85, 0), (0.08, 2.25, 0.18), subdiv=2)
-
+        W.add_cylinder("wood_dark", (0, 1.85, 0), 0.08, 0.07, 3.75, segments=10, rings=3)
+        W.add_sphere("bone", (0, 3.90, 0), (0.30, 0.34, 0.30), segs=12, rings=8)
+        W.add_curved_horn("bone_dark", (-0.18, 4.10, 0), 0.48, 0.065, (-0.7, 0.9, 0), segs=6, steps=4)
+        W.add_curved_horn("bone_dark", (0.18, 4.10, 0), 0.48, 0.065, (0.7, 0.9, 0), segs=6, steps=4)
+    else:
+        W.add_cylinder("iron", (0, 0.40, 0), 0.075, 0.075, 0.82, segments=8)
+        W.add_box("slate", (0, 1.88, 0), (0.09, 2.30, 0.20), subdiv=2)
     return W
 
 
-# ============================================================
-# COMPLETE ROSTER: 17 ENEMIES + 13 BOSSES
-# ============================================================
 ENEMIES = [
     {"name": "Basic Hollov", "level": 5, "faction": "HOLLOV", "region": "CarakuraTown", "weapon": "bone_blade",
      "body_mat": "charcoal", "cloth_mat": "charcoal", "head_mat": "charcoal", "trim_mat": "bone", "accent_mat": "obsidian",
@@ -417,8 +490,8 @@ def safe_filename(name: str) -> str:
 
 def main():
     manifest = {
-        "project": "Soul Slayers 3D Asset Pack",
-        "style": "Realistic Matte Anime/Samurai (Roblox R6 Modular)",
+        "project": "Soul Slayers 3D Asset Pack (v2 — Roblox R6 Fierce Edition)",
+        "style": "Authentic Roblox R6 Blocky-Beveled Anime/Samurai (Fierce/Menacing)",
         "rig": "R6 Modular (Head, Torso, LeftArm, RightArm, LeftLeg, RightLeg + Separate Weapon)",
         "pbr": "Matte Only (emissiveFactor = [0,0,0], zero Neon/Emission)",
         "orientation": "+Y Up, Facing -Z (Roblox forward), Feet at Y=0",
@@ -466,7 +539,7 @@ def main():
     manifest_path = ROOT / "manifest.json"
     with open(manifest_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)
-    print(f"\nDone! Generated {len(manifest['characters'])} characters + weapons -> {manifest_path}")
+    print(f"\nDone! Regenerated {len(manifest['characters'])} fierce R6 models -> {manifest_path}")
 
 
 if __name__ == "__main__":
