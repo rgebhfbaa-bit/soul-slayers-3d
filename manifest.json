@@ -1,9 +1,14 @@
 {
-  "project": "Soul Slayers 3D Asset Pack (v2 — Roblox R6 Fierce Edition)",
-  "style": "Authentic Roblox R6 Blocky-Beveled Anime/Samurai (Fierce/Menacing)",
+  "project": "Soul Slayers 3D Asset Pack (v3 — Production Stylized PBR R6)",
+  "style": "Roblox Blocky-Beveled Stylized Anime Action RPG (Fierce/Menacing)",
   "rig": "R6 Modular (Head, Torso, LeftArm, RightArm, LeftLeg, RightLeg + Separate Weapon)",
-  "pbr": "Matte Only (emissiveFactor = [0,0,0], zero Neon/Emission)",
+  "pbr": "Stylized PBR Matte Base (Embedded BaseColor + Normal PNGs, emissiveFactor = [0,0,0])",
   "orientation": "+Y Up, Facing -Z (Roblox forward), Feet at Y=0",
+  "lods": [
+    "LOD0 (root Enemies/Bosses/Weapons)",
+    "LOD1 (LOD1/)",
+    "LOD2 (LOD2/)"
+  ],
   "counts": {
     "enemies": 17,
     "bosses": 13,
@@ -19,10 +24,20 @@
       "region": "CarakuraTown",
       "scale": 1.0,
       "path": "Enemies/Basic_Hollov.glb",
+      "lod1_path": "LOD1/Enemies/Basic_Hollov.glb",
+      "lod2_path": "LOD2/Enemies/Basic_Hollov.glb",
       "weapon_type": "bone_blade",
       "weapon_path": "Weapons/Basic_Hollov_Weapon.glb",
-      "triangles": 2788,
-      "weapon_triangles": 212,
+      "weapon_lod1_path": "LOD1/Weapons/Basic_Hollov_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Basic_Hollov_Weapon.glb",
+      "triangles": 7436,
+      "lod1_triangles": 2740,
+      "lod2_triangles": 2412,
+      "weapon_triangles": 738,
+      "weapon_lod1_triangles": 462,
+      "weapon_lod2_triangles": 294,
+      "materials": 5,
+      "embedded_textures": 8,
       "parts": [
         "Head",
         "Torso",
@@ -37,13 +52,25 @@
         "z": 1.433
       },
       "weapon_dimensions": {
-        "x": 0.18,
-        "y": 3.77,
-        "z": 0.58
+        "x": 0.28,
+        "y": 4.02,
+        "z": 0.619
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 230480,
-      "weapon_file_bytes": 19384,
+      "file_bytes": 738616,
+      "weapon_file_bytes": 141756,
       "emissive": 0
     },
     {
@@ -55,10 +82,20 @@
       "region": "CarakuraTown",
       "scale": 1.0,
       "path": "Enemies/Shrieker_Hollov.glb",
+      "lod1_path": "LOD1/Enemies/Shrieker_Hollov.glb",
+      "lod2_path": "LOD2/Enemies/Shrieker_Hollov.glb",
       "weapon_type": "bone_blade",
       "weapon_path": "Weapons/Shrieker_Hollov_Weapon.glb",
-      "triangles": 2968,
-      "weapon_triangles": 212,
+      "weapon_lod1_path": "LOD1/Weapons/Shrieker_Hollov_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Shrieker_Hollov_Weapon.glb",
+      "triangles": 7620,
+      "lod1_triangles": 2876,
+      "lod2_triangles": 2548,
+      "weapon_triangles": 738,
+      "weapon_lod1_triangles": 462,
+      "weapon_lod2_triangles": 294,
+      "materials": 6,
+      "embedded_textures": 10,
       "parts": [
         "Head",
         "Torso",
@@ -68,18 +105,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.14,
+        "x": 5.18,
         "y": 5.27,
-        "z": 2.512
+        "z": 2.521
       },
       "weapon_dimensions": {
-        "x": 0.18,
-        "y": 3.77,
-        "z": 0.58
+        "x": 0.28,
+        "y": 4.02,
+        "z": 0.619
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 245776,
-      "weapon_file_bytes": 19384,
+      "file_bytes": 787396,
+      "weapon_file_bytes": 141756,
       "emissive": 0
     },
     {
@@ -91,10 +140,20 @@
       "region": "Rucongai",
       "scale": 1.0,
       "path": "Enemies/Rucongai_Bandit.glb",
+      "lod1_path": "LOD1/Enemies/Rucongai_Bandit.glb",
+      "lod2_path": "LOD2/Enemies/Rucongai_Bandit.glb",
       "weapon_type": "katana",
       "weapon_path": "Weapons/Rucongai_Bandit_Weapon.glb",
-      "triangles": 2740,
-      "weapon_triangles": 174,
+      "weapon_lod1_path": "LOD1/Weapons/Rucongai_Bandit_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Rucongai_Bandit_Weapon.glb",
+      "triangles": 7588,
+      "lod1_triangles": 2796,
+      "lod2_triangles": 2372,
+      "weapon_triangles": 952,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 7,
+      "embedded_textures": 12,
       "parts": [
         "Head",
         "Torso",
@@ -109,13 +168,25 @@
         "z": 1.801
       },
       "weapon_dimensions": {
-        "x": 0.48,
-        "y": 4.58,
-        "z": 0.48
+        "x": 0.56,
+        "y": 4.79,
+        "z": 0.56
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 228056,
-      "weapon_file_bytes": 17664,
+      "file_bytes": 827616,
+      "weapon_file_bytes": 221804,
       "emissive": 0
     },
     {
@@ -127,10 +198,20 @@
       "region": "Rucongai",
       "scale": 1.0,
       "path": "Enemies/Corrupt_Soul_Reapar.glb",
+      "lod1_path": "LOD1/Enemies/Corrupt_Soul_Reapar.glb",
+      "lod2_path": "LOD2/Enemies/Corrupt_Soul_Reapar.glb",
       "weapon_type": "katana",
       "weapon_path": "Weapons/Corrupt_Soul_Reapar_Weapon.glb",
-      "triangles": 2881,
-      "weapon_triangles": 174,
+      "weapon_lod1_path": "LOD1/Weapons/Corrupt_Soul_Reapar_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Corrupt_Soul_Reapar_Weapon.glb",
+      "triangles": 7861,
+      "lod1_triangles": 2925,
+      "lod2_triangles": 2501,
+      "weapon_triangles": 952,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 7,
+      "embedded_textures": 12,
       "parts": [
         "Head",
         "Torso",
@@ -140,18 +221,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 4.496,
+        "x": 4.515,
         "y": 5.27,
-        "z": 1.745
+        "z": 1.735
       },
       "weapon_dimensions": {
-        "x": 0.48,
-        "y": 4.58,
-        "z": 0.48
+        "x": 0.56,
+        "y": 4.79,
+        "z": 0.56
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 240184,
-      "weapon_file_bytes": 17664,
+      "file_bytes": 836676,
+      "weapon_file_bytes": 221804,
       "emissive": 0
     },
     {
@@ -163,10 +256,20 @@
       "region": "Seireitey",
       "scale": 1.0,
       "path": "Enemies/Seated_Officer.glb",
+      "lod1_path": "LOD1/Enemies/Seated_Officer.glb",
+      "lod2_path": "LOD2/Enemies/Seated_Officer.glb",
       "weapon_type": "katana",
       "weapon_path": "Weapons/Seated_Officer_Weapon.glb",
-      "triangles": 2767,
-      "weapon_triangles": 174,
+      "weapon_lod1_path": "LOD1/Weapons/Seated_Officer_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Seated_Officer_Weapon.glb",
+      "triangles": 7615,
+      "lod1_triangles": 2823,
+      "lod2_triangles": 2399,
+      "weapon_triangles": 952,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 7,
+      "embedded_textures": 12,
       "parts": [
         "Head",
         "Torso",
@@ -177,17 +280,29 @@
       ],
       "dimensions": {
         "x": 4.339,
-        "y": 5.602,
+        "y": 5.611,
         "z": 1.422
       },
       "weapon_dimensions": {
-        "x": 0.48,
-        "y": 4.58,
-        "z": 0.48
+        "x": 0.56,
+        "y": 4.79,
+        "z": 0.56
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 231552,
-      "weapon_file_bytes": 17664,
+      "file_bytes": 832100,
+      "weapon_file_bytes": 221804,
       "emissive": 0
     },
     {
@@ -199,10 +314,20 @@
       "region": "Seireitey",
       "scale": 1.0,
       "path": "Enemies/Lieutenant_Squad.glb",
+      "lod1_path": "LOD1/Enemies/Lieutenant_Squad.glb",
+      "lod2_path": "LOD2/Enemies/Lieutenant_Squad.glb",
       "weapon_type": "katana",
       "weapon_path": "Weapons/Lieutenant_Squad_Weapon.glb",
-      "triangles": 3151,
-      "weapon_triangles": 174,
+      "weapon_lod1_path": "LOD1/Weapons/Lieutenant_Squad_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Lieutenant_Squad_Weapon.glb",
+      "triangles": 8143,
+      "lod1_triangles": 3207,
+      "lod2_triangles": 2783,
+      "weapon_triangles": 952,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 8,
+      "embedded_textures": 14,
       "parts": [
         "Head",
         "Torso",
@@ -212,18 +337,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 4.496,
-        "y": 5.602,
+        "x": 4.515,
+        "y": 5.611,
         "z": 1.801
       },
       "weapon_dimensions": {
-        "x": 0.48,
-        "y": 4.58,
-        "z": 0.48
+        "x": 0.56,
+        "y": 4.79,
+        "z": 0.56
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 262616,
-      "weapon_file_bytes": 17664,
+      "file_bytes": 926584,
+      "weapon_file_bytes": 221804,
       "emissive": 0
     },
     {
@@ -235,10 +372,20 @@
       "region": "MenozForest",
       "scale": 1.22,
       "path": "Enemies/Gillian_Menoz_Grande.glb",
+      "lod1_path": "LOD1/Enemies/Gillian_Menoz_Grande.glb",
+      "lod2_path": "LOD2/Enemies/Gillian_Menoz_Grande.glb",
       "weapon_type": "bone_blade",
       "weapon_path": "Weapons/Gillian_Menoz_Grande_Weapon.glb",
-      "triangles": 3052,
-      "weapon_triangles": 212,
+      "weapon_lod1_path": "LOD1/Weapons/Gillian_Menoz_Grande_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Gillian_Menoz_Grande_Weapon.glb",
+      "triangles": 7896,
+      "lod1_triangles": 2900,
+      "lod2_triangles": 2572,
+      "weapon_triangles": 738,
+      "weapon_lod1_triangles": 462,
+      "weapon_lod2_triangles": 294,
+      "materials": 5,
+      "embedded_textures": 8,
       "parts": [
         "Head",
         "Torso",
@@ -253,13 +400,25 @@
         "z": 2.853
       },
       "weapon_dimensions": {
-        "x": 0.18,
-        "y": 3.77,
-        "z": 0.58
+        "x": 0.28,
+        "y": 4.02,
+        "z": 0.619
+      },
+      "attachments": {
+        "RightGrip": [
+          2.05,
+          2.59,
+          -0.1
+        ],
+        "BackSheath": [
+          0.0,
+          3.72,
+          0.76
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 251428,
-      "weapon_file_bytes": 19384,
+      "file_bytes": 774576,
+      "weapon_file_bytes": 141756,
       "emissive": 0
     },
     {
@@ -271,10 +430,20 @@
       "region": "MenozForest",
       "scale": 1.12,
       "path": "Enemies/Adjuchaz_Beast.glb",
+      "lod1_path": "LOD1/Enemies/Adjuchaz_Beast.glb",
+      "lod2_path": "LOD2/Enemies/Adjuchaz_Beast.glb",
       "weapon_type": "bone_cleaver",
       "weapon_path": "Weapons/Adjuchaz_Beast_Weapon.glb",
-      "triangles": 3265,
-      "weapon_triangles": 280,
+      "weapon_lod1_path": "LOD1/Weapons/Adjuchaz_Beast_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Adjuchaz_Beast_Weapon.glb",
+      "triangles": 7853,
+      "lod1_triangles": 3157,
+      "lod2_triangles": 2829,
+      "weapon_triangles": 784,
+      "weapon_lod1_triangles": 340,
+      "weapon_lod2_triangles": 156,
+      "materials": 6,
+      "embedded_textures": 10,
       "parts": [
         "Head",
         "Torso",
@@ -284,18 +453,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.035,
-        "y": 7.173,
+        "x": 5.185,
+        "y": 7.242,
         "z": 2.048
       },
       "weapon_dimensions": {
-        "x": 0.22,
-        "y": 3.93,
-        "z": 0.95
+        "x": 0.36,
+        "y": 4.05,
+        "z": 1.0
+      },
+      "attachments": {
+        "RightGrip": [
+          1.88,
+          2.37,
+          -0.09
+        ],
+        "BackSheath": [
+          0.0,
+          3.42,
+          0.69
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 268836,
-      "weapon_file_bytes": 24756,
+      "file_bytes": 806120,
+      "weapon_file_bytes": 212832,
       "emissive": 0
     },
     {
@@ -307,10 +488,20 @@
       "region": "HuekoMundo",
       "scale": 1.0,
       "path": "Enemies/Numeron_Arrankar.glb",
+      "lod1_path": "LOD1/Enemies/Numeron_Arrankar.glb",
+      "lod2_path": "LOD2/Enemies/Numeron_Arrankar.glb",
       "weapon_type": "katana",
       "weapon_path": "Weapons/Numeron_Arrankar_Weapon.glb",
-      "triangles": 2860,
-      "weapon_triangles": 174,
+      "weapon_lod1_path": "LOD1/Weapons/Numeron_Arrankar_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Numeron_Arrankar_Weapon.glb",
+      "triangles": 7663,
+      "lod1_triangles": 2871,
+      "lod2_triangles": 2447,
+      "weapon_triangles": 952,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 6,
+      "embedded_textures": 10,
       "parts": [
         "Head",
         "Torso",
@@ -321,17 +512,29 @@
       ],
       "dimensions": {
         "x": 4.339,
-        "y": 5.602,
+        "y": 5.611,
         "z": 1.467
       },
       "weapon_dimensions": {
-        "x": 0.48,
-        "y": 4.58,
-        "z": 0.48
+        "x": 0.56,
+        "y": 4.79,
+        "z": 0.56
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 239596,
-      "weapon_file_bytes": 17664,
+      "file_bytes": 794200,
+      "weapon_file_bytes": 221804,
       "emissive": 0
     },
     {
@@ -343,10 +546,20 @@
       "region": "HuekoMundo",
       "scale": 1.0,
       "path": "Enemies/Privaron_Espata.glb",
+      "lod1_path": "LOD1/Enemies/Privaron_Espata.glb",
+      "lod2_path": "LOD2/Enemies/Privaron_Espata.glb",
       "weapon_type": "odachi",
       "weapon_path": "Weapons/Privaron_Espata_Weapon.glb",
-      "triangles": 3040,
-      "weapon_triangles": 174,
+      "weapon_lod1_path": "LOD1/Weapons/Privaron_Espata_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Privaron_Espata_Weapon.glb",
+      "triangles": 7987,
+      "lod1_triangles": 3051,
+      "lod2_triangles": 2627,
+      "weapon_triangles": 952,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 7,
+      "embedded_textures": 12,
       "parts": [
         "Head",
         "Torso",
@@ -356,18 +569,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 4.496,
-        "y": 5.602,
+        "x": 4.515,
+        "y": 5.611,
         "z": 1.467
       },
       "weapon_dimensions": {
-        "x": 0.56,
-        "y": 6.24,
-        "z": 0.56
+        "x": 0.68,
+        "y": 6.47,
+        "z": 0.68
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 253456,
-      "weapon_file_bytes": 17664,
+      "file_bytes": 860128,
+      "weapon_file_bytes": 221804,
       "emissive": 0
     },
     {
@@ -379,10 +604,20 @@
       "region": "HuekoMundo",
       "scale": 1.0,
       "path": "Enemies/Frakcion_Elite.glb",
+      "lod1_path": "LOD1/Enemies/Frakcion_Elite.glb",
+      "lod2_path": "LOD2/Enemies/Frakcion_Elite.glb",
       "weapon_type": "katana",
       "weapon_path": "Weapons/Frakcion_Elite_Weapon.glb",
-      "triangles": 2980,
-      "weapon_triangles": 174,
+      "weapon_lod1_path": "LOD1/Weapons/Frakcion_Elite_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Frakcion_Elite_Weapon.glb",
+      "triangles": 7960,
+      "lod1_triangles": 3024,
+      "lod2_triangles": 2600,
+      "weapon_triangles": 952,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 8,
+      "embedded_textures": 14,
       "parts": [
         "Head",
         "Torso",
@@ -392,18 +627,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 4.496,
+        "x": 4.515,
         "y": 5.27,
         "z": 1.801
       },
       "weapon_dimensions": {
-        "x": 0.48,
-        "y": 4.58,
-        "z": 0.48
+        "x": 0.56,
+        "y": 4.79,
+        "z": 0.56
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 247792,
-      "weapon_file_bytes": 17664,
+      "file_bytes": 909948,
+      "weapon_file_bytes": 221804,
       "emissive": 0
     },
     {
@@ -415,10 +662,20 @@
       "region": "FakeCarakura",
       "scale": 1.0,
       "path": "Enemies/Top_Espata_Guard.glb",
+      "lod1_path": "LOD1/Enemies/Top_Espata_Guard.glb",
+      "lod2_path": "LOD2/Enemies/Top_Espata_Guard.glb",
       "weapon_type": "odachi",
       "weapon_path": "Weapons/Top_Espata_Guard_Weapon.glb",
-      "triangles": 2932,
-      "weapon_triangles": 174,
+      "weapon_lod1_path": "LOD1/Weapons/Top_Espata_Guard_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Top_Espata_Guard_Weapon.glb",
+      "triangles": 8104,
+      "lod1_triangles": 2916,
+      "lod2_triangles": 2492,
+      "weapon_triangles": 952,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 7,
+      "embedded_textures": 12,
       "parts": [
         "Head",
         "Torso",
@@ -428,18 +685,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 4.496,
+        "x": 4.515,
         "y": 5.27,
-        "z": 1.622
+        "z": 1.612
       },
       "weapon_dimensions": {
-        "x": 0.56,
-        "y": 6.24,
-        "z": 0.56
+        "x": 0.68,
+        "y": 6.47,
+        "z": 0.68
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 242280,
-      "weapon_file_bytes": 17664,
+      "file_bytes": 871944,
+      "weapon_file_bytes": 221804,
       "emissive": 0
     },
     {
@@ -451,10 +720,20 @@
       "region": "Wandenreikh",
       "scale": 1.0,
       "path": "Enemies/Soldot_Trooper.glb",
+      "lod1_path": "LOD1/Enemies/Soldot_Trooper.glb",
+      "lod2_path": "LOD2/Enemies/Soldot_Trooper.glb",
       "weapon_type": "katana",
       "weapon_path": "Weapons/Soldot_Trooper_Weapon.glb",
-      "triangles": 2788,
-      "weapon_triangles": 174,
+      "weapon_lod1_path": "LOD1/Weapons/Soldot_Trooper_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Soldot_Trooper_Weapon.glb",
+      "triangles": 7444,
+      "lod1_triangles": 2688,
+      "lod2_triangles": 2360,
+      "weapon_triangles": 952,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 7,
+      "embedded_textures": 10,
       "parts": [
         "Head",
         "Torso",
@@ -469,13 +748,25 @@
         "z": 1.752
       },
       "weapon_dimensions": {
-        "x": 0.48,
-        "y": 4.58,
-        "z": 0.48
+        "x": 0.56,
+        "y": 4.79,
+        "z": 0.56
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 232908,
-      "weapon_file_bytes": 17664,
+      "file_bytes": 786492,
+      "weapon_file_bytes": 221804,
       "emissive": 0
     },
     {
@@ -487,10 +778,20 @@
       "region": "Wandenreikh",
       "scale": 1.0,
       "path": "Enemies/Sternrytter_Elite.glb",
+      "lod1_path": "LOD1/Enemies/Sternrytter_Elite.glb",
+      "lod2_path": "LOD2/Enemies/Sternrytter_Elite.glb",
       "weapon_type": "odachi",
       "weapon_path": "Weapons/Sternrytter_Elite_Weapon.glb",
-      "triangles": 2896,
-      "weapon_triangles": 174,
+      "weapon_lod1_path": "LOD1/Weapons/Sternrytter_Elite_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Sternrytter_Elite_Weapon.glb",
+      "triangles": 7696,
+      "lod1_triangles": 2796,
+      "lod2_triangles": 2468,
+      "weapon_triangles": 952,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 6,
+      "embedded_textures": 8,
       "parts": [
         "Head",
         "Torso",
@@ -500,18 +801,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 4.496,
+        "x": 4.515,
         "y": 5.27,
         "z": 1.612
       },
       "weapon_dimensions": {
-        "x": 0.56,
-        "y": 6.24,
-        "z": 0.56
+        "x": 0.68,
+        "y": 6.47,
+        "z": 0.68
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 237360,
-      "weapon_file_bytes": 17664,
+      "file_bytes": 772308,
+      "weapon_file_bytes": 221804,
       "emissive": 0
     },
     {
@@ -523,10 +836,20 @@
       "region": "Wandenreikh",
       "scale": 1.0,
       "path": "Enemies/Divine_Guard.glb",
+      "lod1_path": "LOD1/Enemies/Divine_Guard.glb",
+      "lod2_path": "LOD2/Enemies/Divine_Guard.glb",
       "weapon_type": "spear",
       "weapon_path": "Weapons/Divine_Guard_Weapon.glb",
-      "triangles": 2968,
-      "weapon_triangles": 104,
+      "weapon_lod1_path": "LOD1/Weapons/Divine_Guard_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Divine_Guard_Weapon.glb",
+      "triangles": 7768,
+      "lod1_triangles": 2868,
+      "lod2_triangles": 2540,
+      "weapon_triangles": 648,
+      "weapon_lod1_triangles": 336,
+      "weapon_lod2_triangles": 144,
+      "materials": 6,
+      "embedded_textures": 10,
       "parts": [
         "Head",
         "Torso",
@@ -536,18 +859,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 4.496,
+        "x": 4.515,
         "y": 5.32,
         "z": 1.752
       },
       "weapon_dimensions": {
-        "x": 0.36,
-        "y": 5.285,
-        "z": 0.36
+        "x": 0.32,
+        "y": 5.84,
+        "z": 0.32
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 243724,
-      "weapon_file_bytes": 9964,
+      "file_bytes": 801364,
+      "weapon_file_bytes": 138584,
       "emissive": 0
     },
     {
@@ -559,10 +894,20 @@
       "region": "Reiokiu",
       "scale": 1.0,
       "path": "Enemies/Zero_Squod_Trial.glb",
+      "lod1_path": "LOD1/Enemies/Zero_Squod_Trial.glb",
+      "lod2_path": "LOD2/Enemies/Zero_Squod_Trial.glb",
       "weapon_type": "katana",
       "weapon_path": "Weapons/Zero_Squod_Trial_Weapon.glb",
-      "triangles": 3040,
-      "weapon_triangles": 174,
+      "weapon_lod1_path": "LOD1/Weapons/Zero_Squod_Trial_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Zero_Squod_Trial_Weapon.glb",
+      "triangles": 7648,
+      "lod1_triangles": 3000,
+      "lod2_triangles": 2672,
+      "weapon_triangles": 952,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 8,
+      "embedded_textures": 14,
       "parts": [
         "Head",
         "Torso",
@@ -572,18 +917,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 4.496,
+        "x": 4.515,
         "y": 5.57,
         "z": 1.801
       },
       "weapon_dimensions": {
-        "x": 0.48,
-        "y": 4.58,
-        "z": 0.48
+        "x": 0.56,
+        "y": 4.79,
+        "z": 0.56
+      },
+      "attachments": {
+        "RightGrip": [
+          1.68,
+          2.12,
+          -0.08
+        ],
+        "BackSheath": [
+          0.0,
+          3.05,
+          0.62
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 252488,
-      "weapon_file_bytes": 17664,
+      "file_bytes": 879356,
+      "weapon_file_bytes": 221804,
       "emissive": 0
     },
     {
@@ -595,10 +952,20 @@
       "region": "Dangay",
       "scale": 1.1,
       "path": "Enemies/Dangay_Sentinel.glb",
+      "lod1_path": "LOD1/Enemies/Dangay_Sentinel.glb",
+      "lod2_path": "LOD2/Enemies/Dangay_Sentinel.glb",
       "weapon_type": "greatsword",
       "weapon_path": "Weapons/Dangay_Sentinel_Weapon.glb",
-      "triangles": 3400,
-      "weapon_triangles": 222,
+      "weapon_lod1_path": "LOD1/Weapons/Dangay_Sentinel_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Dangay_Sentinel_Weapon.glb",
+      "triangles": 8008,
+      "lod1_triangles": 3360,
+      "lod2_triangles": 3032,
+      "weapon_triangles": 992,
+      "weapon_lod1_triangles": 584,
+      "weapon_lod2_triangles": 408,
+      "materials": 9,
+      "embedded_textures": 16,
       "parts": [
         "Head",
         "Torso",
@@ -608,18 +975,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 4.945,
+        "x": 4.966,
         "y": 5.852,
         "z": 1.981
       },
       "weapon_dimensions": {
-        "x": 1.22,
-        "y": 5.89,
-        "z": 0.485
+        "x": 1.36,
+        "y": 6.16,
+        "z": 0.64
+      },
+      "attachments": {
+        "RightGrip": [
+          1.85,
+          2.33,
+          -0.09
+        ],
+        "BackSheath": [
+          0.0,
+          3.35,
+          0.68
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 280212,
-      "weapon_file_bytes": 21384,
+      "file_bytes": 931640,
+      "weapon_file_bytes": 216500,
       "emissive": 0
     },
     {
@@ -631,10 +1010,20 @@
       "region": "CarakuraTown",
       "scale": 1.18,
       "path": "Bosses/Fyshbone_D.glb",
+      "lod1_path": "LOD1/Bosses/Fyshbone_D.glb",
+      "lod2_path": "LOD2/Bosses/Fyshbone_D.glb",
       "weapon_type": "bone_blade",
       "weapon_path": "Weapons/Fyshbone_D_Weapon.glb",
-      "triangles": 4801,
-      "weapon_triangles": 212,
+      "weapon_lod1_path": "LOD1/Weapons/Fyshbone_D_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Fyshbone_D_Weapon.glb",
+      "triangles": 13449,
+      "lod1_triangles": 4673,
+      "lod2_triangles": 3021,
+      "weapon_triangles": 1074,
+      "weapon_lod1_triangles": 462,
+      "weapon_lod2_triangles": 294,
+      "materials": 6,
+      "embedded_textures": 10,
       "parts": [
         "Head",
         "Torso",
@@ -644,18 +1033,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.378,
+        "x": 5.908,
         "y": 6.219,
         "z": 2.158
       },
       "weapon_dimensions": {
-        "x": 0.18,
-        "y": 3.77,
-        "z": 0.58
+        "x": 0.28,
+        "y": 4.02,
+        "z": 0.619
+      },
+      "attachments": {
+        "RightGrip": [
+          1.98,
+          2.5,
+          -0.09
+        ],
+        "BackSheath": [
+          0.0,
+          3.6,
+          0.73
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 389148,
-      "weapon_file_bytes": 19384,
+      "file_bytes": 1245576,
+      "weapon_file_bytes": 167296,
       "emissive": 0
     },
     {
@@ -667,10 +1068,20 @@
       "region": "CarakuraTown",
       "scale": 1.24,
       "path": "Bosses/Grand_Fysher.glb",
+      "lod1_path": "LOD1/Bosses/Grand_Fysher.glb",
+      "lod2_path": "LOD2/Bosses/Grand_Fysher.glb",
       "weapon_type": "bone_cleaver",
       "weapon_path": "Weapons/Grand_Fysher_Weapon.glb",
-      "triangles": 4849,
-      "weapon_triangles": 280,
+      "weapon_lod1_path": "LOD1/Weapons/Grand_Fysher_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Grand_Fysher_Weapon.glb",
+      "triangles": 14073,
+      "lod1_triangles": 4817,
+      "lod2_triangles": 3105,
+      "weapon_triangles": 1360,
+      "weapon_lod1_triangles": 340,
+      "weapon_lod2_triangles": 156,
+      "materials": 7,
+      "embedded_textures": 12,
       "parts": [
         "Head",
         "Torso",
@@ -680,18 +1091,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.651,
-        "y": 7.941,
-        "z": 2.267
+        "x": 6.208,
+        "y": 8.018,
+        "z": 2.984
       },
       "weapon_dimensions": {
-        "x": 0.22,
-        "y": 3.93,
-        "z": 0.95
+        "x": 0.36,
+        "y": 4.05,
+        "z": 1.0
+      },
+      "attachments": {
+        "RightGrip": [
+          2.08,
+          2.63,
+          -0.1
+        ],
+        "BackSheath": [
+          0.0,
+          3.78,
+          0.77
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 395708,
-      "weapon_file_bytes": 24756,
+      "file_bytes": 1342560,
+      "weapon_file_bytes": 256620,
       "emissive": 0
     },
     {
@@ -703,10 +1126,20 @@
       "region": "Seireitey",
       "scale": 1.35,
       "path": "Bosses/Jidanbo_Ikkansaka.glb",
+      "lod1_path": "LOD1/Bosses/Jidanbo_Ikkansaka.glb",
+      "lod2_path": "LOD2/Bosses/Jidanbo_Ikkansaka.glb",
       "weapon_type": "twin_axes",
       "weapon_path": "Weapons/Jidanbo_Ikkansaka_Weapon.glb",
-      "triangles": 4444,
-      "weapon_triangles": 432,
+      "weapon_lod1_path": "LOD1/Weapons/Jidanbo_Ikkansaka_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Jidanbo_Ikkansaka_Weapon.glb",
+      "triangles": 14312,
+      "lod1_triangles": 4352,
+      "lod2_triangles": 2576,
+      "weapon_triangles": 1216,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 408,
+      "materials": 9,
+      "embedded_textures": 16,
       "parts": [
         "Head",
         "Torso",
@@ -716,18 +1149,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 6.152,
+        "x": 6.239,
         "y": 7.52,
         "z": 2.176
       },
       "weapon_dimensions": {
-        "x": 1.44,
-        "y": 3.605,
-        "z": 1.13
+        "x": 1.5,
+        "y": 3.65,
+        "z": 1.18
+      },
+      "attachments": {
+        "RightGrip": [
+          2.27,
+          2.86,
+          -0.11
+        ],
+        "BackSheath": [
+          0.0,
+          4.12,
+          0.84
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 362892,
-      "weapon_file_bytes": 36964,
+      "file_bytes": 1421792,
+      "weapon_file_bytes": 204628,
       "emissive": 0
     },
     {
@@ -739,10 +1184,20 @@
       "region": "Rucongai",
       "scale": 1.16,
       "path": "Bosses/Whispering_Ravager.glb",
+      "lod1_path": "LOD1/Bosses/Whispering_Ravager.glb",
+      "lod2_path": "LOD2/Bosses/Whispering_Ravager.glb",
       "weapon_type": "odachi",
       "weapon_path": "Weapons/Whispering_Ravager_Weapon.glb",
-      "triangles": 4604,
-      "weapon_triangles": 318,
+      "weapon_lod1_path": "LOD1/Weapons/Whispering_Ravager_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Whispering_Ravager_Weapon.glb",
+      "triangles": 14472,
+      "lod1_triangles": 4512,
+      "lod2_triangles": 2736,
+      "weapon_triangles": 1528,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 9,
+      "embedded_textures": 16,
       "parts": [
         "Head",
         "Torso",
@@ -752,18 +1207,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.287,
+        "x": 5.361,
         "y": 6.113,
         "z": 2.102
       },
       "weapon_dimensions": {
-        "x": 0.56,
-        "y": 6.24,
-        "z": 0.56
+        "x": 0.68,
+        "y": 6.47,
+        "z": 0.68
+      },
+      "attachments": {
+        "RightGrip": [
+          1.95,
+          2.46,
+          -0.09
+        ],
+        "BackSheath": [
+          0.0,
+          3.54,
+          0.72
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 377724,
-      "weapon_file_bytes": 28620,
+      "file_bytes": 1434384,
+      "weapon_file_bytes": 270632,
       "emissive": 0
     },
     {
@@ -775,10 +1242,20 @@
       "region": "Seireitey",
       "scale": 1.22,
       "path": "Bosses/Kenpachi_Zaraky.glb",
+      "lod1_path": "LOD1/Bosses/Kenpachi_Zaraky.glb",
+      "lod2_path": "LOD2/Bosses/Kenpachi_Zaraky.glb",
       "weapon_type": "odachi",
       "weapon_path": "Weapons/Kenpachi_Zaraky_Weapon.glb",
-      "triangles": 4721,
-      "weapon_triangles": 318,
+      "weapon_lod1_path": "LOD1/Weapons/Kenpachi_Zaraky_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Kenpachi_Zaraky_Weapon.glb",
+      "triangles": 14877,
+      "lod1_triangles": 4917,
+      "lod2_triangles": 3141,
+      "weapon_triangles": 1528,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 9,
+      "embedded_textures": 16,
       "parts": [
         "Head",
         "Torso",
@@ -788,18 +1265,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.56,
-        "y": 6.834,
+        "x": 5.638,
+        "y": 6.966,
         "z": 1.824
       },
       "weapon_dimensions": {
-        "x": 0.56,
-        "y": 6.24,
-        "z": 0.56
+        "x": 0.68,
+        "y": 6.47,
+        "z": 0.68
+      },
+      "attachments": {
+        "RightGrip": [
+          2.05,
+          2.59,
+          -0.1
+        ],
+        "BackSheath": [
+          0.0,
+          3.72,
+          0.76
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 388528,
-      "weapon_file_bytes": 28620,
+      "file_bytes": 1481160,
+      "weapon_file_bytes": 270632,
       "emissive": 0
     },
     {
@@ -811,10 +1300,20 @@
       "region": "Seireitey",
       "scale": 1.15,
       "path": "Bosses/Byakuya_Kuchiky.glb",
+      "lod1_path": "LOD1/Bosses/Byakuya_Kuchiky.glb",
+      "lod2_path": "LOD2/Bosses/Byakuya_Kuchiky.glb",
       "weapon_type": "katana",
       "weapon_path": "Weapons/Byakuya_Kuchiky_Weapon.glb",
-      "triangles": 4849,
-      "weapon_triangles": 234,
+      "weapon_lod1_path": "LOD1/Weapons/Byakuya_Kuchiky_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Byakuya_Kuchiky_Weapon.glb",
+      "triangles": 14797,
+      "lod1_triangles": 4837,
+      "lod2_triangles": 3061,
+      "weapon_triangles": 1528,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 11,
+      "embedded_textures": 20,
       "parts": [
         "Head",
         "Torso",
@@ -824,18 +1323,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.241,
-        "y": 6.442,
+        "x": 5.315,
+        "y": 6.452,
         "z": 2.071
       },
       "weapon_dimensions": {
-        "x": 0.48,
-        "y": 4.58,
-        "z": 0.48
+        "x": 0.56,
+        "y": 4.79,
+        "z": 0.56
+      },
+      "attachments": {
+        "RightGrip": [
+          1.93,
+          2.44,
+          -0.09
+        ],
+        "BackSheath": [
+          0.0,
+          3.51,
+          0.71
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 398388,
-      "weapon_file_bytes": 22244,
+      "file_bytes": 1583368,
+      "weapon_file_bytes": 270632,
       "emissive": 0
     },
     {
@@ -847,10 +1358,20 @@
       "region": "MenozForest",
       "scale": 1.2,
       "path": "Bosses/Rudbornn_Cheluta.glb",
+      "lod1_path": "LOD1/Bosses/Rudbornn_Cheluta.glb",
+      "lod2_path": "LOD2/Bosses/Rudbornn_Cheluta.glb",
       "weapon_type": "skull_staff",
       "weapon_path": "Weapons/Rudbornn_Cheluta_Weapon.glb",
-      "triangles": 4992,
-      "weapon_triangles": 368,
+      "weapon_lod1_path": "LOD1/Weapons/Rudbornn_Cheluta_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Rudbornn_Cheluta_Weapon.glb",
+      "triangles": 15184,
+      "lod1_triangles": 4840,
+      "lod2_triangles": 3064,
+      "weapon_triangles": 672,
+      "weapon_lod1_triangles": 600,
+      "weapon_lod2_triangles": 552,
+      "materials": 8,
+      "embedded_textures": 14,
       "parts": [
         "Head",
         "Torso",
@@ -860,18 +1381,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.469,
-        "y": 8.624,
+        "x": 5.546,
+        "y": 8.674,
         "z": 2.047
       },
       "weapon_dimensions": {
-        "x": 1.192,
-        "y": 4.729,
-        "z": 0.6
+        "x": 1.44,
+        "y": 4.942,
+        "z": 0.68
+      },
+      "attachments": {
+        "RightGrip": [
+          2.02,
+          2.54,
+          -0.1
+        ],
+        "BackSheath": [
+          0.0,
+          3.66,
+          0.74
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 405528,
-      "weapon_file_bytes": 31468,
+      "file_bytes": 1452652,
+      "weapon_file_bytes": 204328,
       "emissive": 0
     },
     {
@@ -883,10 +1416,20 @@
       "region": "HuekoMundo",
       "scale": 1.16,
       "path": "Bosses/Grimmjov_Jaegerjaquez.glb",
+      "lod1_path": "LOD1/Bosses/Grimmjov_Jaegerjaquez.glb",
+      "lod2_path": "LOD2/Bosses/Grimmjov_Jaegerjaquez.glb",
       "weapon_type": "katana",
       "weapon_path": "Weapons/Grimmjov_Jaegerjaquez_Weapon.glb",
-      "triangles": 4738,
-      "weapon_triangles": 234,
+      "weapon_lod1_path": "LOD1/Weapons/Grimmjov_Jaegerjaquez_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Grimmjov_Jaegerjaquez_Weapon.glb",
+      "triangles": 14561,
+      "lod1_triangles": 4601,
+      "lod2_triangles": 2825,
+      "weapon_triangles": 1528,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 9,
+      "embedded_textures": 14,
       "parts": [
         "Head",
         "Torso",
@@ -896,18 +1439,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.287,
-        "y": 6.498,
+        "x": 5.361,
+        "y": 6.508,
         "z": 1.763
       },
       "weapon_dimensions": {
-        "x": 0.48,
-        "y": 4.58,
-        "z": 0.48
+        "x": 0.56,
+        "y": 4.79,
+        "z": 0.56
+      },
+      "attachments": {
+        "RightGrip": [
+          1.95,
+          2.46,
+          -0.09
+        ],
+        "BackSheath": [
+          0.0,
+          3.54,
+          0.72
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 389264,
-      "weapon_file_bytes": 22244,
+      "file_bytes": 1416656,
+      "weapon_file_bytes": 270632,
       "emissive": 0
     },
     {
@@ -919,10 +1474,20 @@
       "region": "HuekoMundo",
       "scale": 1.16,
       "path": "Bosses/Ulquiorra_Cifar.glb",
+      "lod1_path": "LOD1/Bosses/Ulquiorra_Cifar.glb",
+      "lod2_path": "LOD2/Bosses/Ulquiorra_Cifar.glb",
       "weapon_type": "spear",
       "weapon_path": "Weapons/Ulquiorra_Cifar_Weapon.glb",
-      "triangles": 4588,
-      "weapon_triangles": 104,
+      "weapon_lod1_path": "LOD1/Weapons/Ulquiorra_Cifar_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Ulquiorra_Cifar_Weapon.glb",
+      "triangles": 14480,
+      "lod1_triangles": 4520,
+      "lod2_triangles": 2744,
+      "weapon_triangles": 984,
+      "weapon_lod1_triangles": 336,
+      "weapon_lod2_triangles": 144,
+      "materials": 8,
+      "embedded_textures": 14,
       "parts": [
         "Head",
         "Torso",
@@ -932,18 +1497,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.924,
-        "y": 7.429,
-        "z": 1.986
+        "x": 5.97,
+        "y": 7.501,
+        "z": 1.996
       },
       "weapon_dimensions": {
-        "x": 0.36,
-        "y": 5.285,
-        "z": 0.36
+        "x": 0.32,
+        "y": 5.84,
+        "z": 0.32
+      },
+      "attachments": {
+        "RightGrip": [
+          1.95,
+          2.46,
+          -0.09
+        ],
+        "BackSheath": [
+          0.0,
+          3.54,
+          0.72
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 373596,
-      "weapon_file_bytes": 9964,
+      "file_bytes": 1400364,
+      "weapon_file_bytes": 164120,
       "emissive": 0
     },
     {
@@ -955,10 +1532,20 @@
       "region": "FakeCarakura",
       "scale": 1.2,
       "path": "Bosses/Sosuke_Aizan_Hogyoku.glb",
+      "lod1_path": "LOD1/Bosses/Sosuke_Aizan_Hogyoku.glb",
+      "lod2_path": "LOD2/Bosses/Sosuke_Aizan_Hogyoku.glb",
       "weapon_type": "katana",
       "weapon_path": "Weapons/Sosuke_Aizan_Hogyoku_Weapon.glb",
-      "triangles": 4636,
-      "weapon_triangles": 234,
+      "weapon_lod1_path": "LOD1/Weapons/Sosuke_Aizan_Hogyoku_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Sosuke_Aizan_Hogyoku_Weapon.glb",
+      "triangles": 14504,
+      "lod1_triangles": 4544,
+      "lod2_triangles": 2768,
+      "weapon_triangles": 1528,
+      "weapon_lod1_triangles": 472,
+      "weapon_lod2_triangles": 264,
+      "materials": 9,
+      "embedded_textures": 16,
       "parts": [
         "Head",
         "Torso",
@@ -968,18 +1555,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.64,
+        "x": 5.688,
         "y": 6.324,
-        "z": 2.276
+        "z": 2.286
       },
       "weapon_dimensions": {
-        "x": 0.48,
-        "y": 4.58,
-        "z": 0.48
+        "x": 0.56,
+        "y": 4.79,
+        "z": 0.56
+      },
+      "attachments": {
+        "RightGrip": [
+          2.02,
+          2.54,
+          -0.1
+        ],
+        "BackSheath": [
+          0.0,
+          3.66,
+          0.74
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 377996,
-      "weapon_file_bytes": 22244,
+      "file_bytes": 1440564,
+      "weapon_file_bytes": 270632,
       "emissive": 0
     },
     {
@@ -991,10 +1590,20 @@
       "region": "Wandenreikh",
       "scale": 1.18,
       "path": "Bosses/Jugram_Haschvalth.glb",
+      "lod1_path": "LOD1/Bosses/Jugram_Haschvalth.glb",
+      "lod2_path": "LOD2/Bosses/Jugram_Haschvalth.glb",
       "weapon_type": "greatsword",
       "weapon_path": "Weapons/Jugram_Haschvalth_Weapon.glb",
-      "triangles": 4621,
-      "weapon_triangles": 366,
+      "weapon_lod1_path": "LOD1/Weapons/Jugram_Haschvalth_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Jugram_Haschvalth_Weapon.glb",
+      "triangles": 13625,
+      "lod1_triangles": 4433,
+      "lod2_triangles": 2753,
+      "weapon_triangles": 1712,
+      "weapon_lod1_triangles": 584,
+      "weapon_lod2_triangles": 408,
+      "materials": 8,
+      "embedded_textures": 10,
       "parts": [
         "Head",
         "Torso",
@@ -1004,18 +1613,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.378,
-        "y": 6.61,
+        "x": 5.453,
+        "y": 6.62,
         "z": 1.902
       },
       "weapon_dimensions": {
-        "x": 1.22,
-        "y": 5.89,
-        "z": 0.485
+        "x": 1.36,
+        "y": 6.16,
+        "z": 0.64
+      },
+      "attachments": {
+        "RightGrip": [
+          1.98,
+          2.5,
+          -0.09
+        ],
+        "BackSheath": [
+          0.0,
+          3.6,
+          0.73
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 375636,
-      "weapon_file_bytes": 32340,
+      "file_bytes": 1271444,
+      "weapon_file_bytes": 274716,
       "emissive": 0
     },
     {
@@ -1027,10 +1648,20 @@
       "region": "Reiokiu",
       "scale": 1.26,
       "path": "Bosses/Yhvach_Soul_King.glb",
+      "lod1_path": "LOD1/Bosses/Yhvach_Soul_King.glb",
+      "lod2_path": "LOD2/Bosses/Yhvach_Soul_King.glb",
       "weapon_type": "greatsword",
       "weapon_path": "Weapons/Yhvach_Soul_King_Weapon.glb",
-      "triangles": 4570,
-      "weapon_triangles": 366,
+      "weapon_lod1_path": "LOD1/Weapons/Yhvach_Soul_King_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Yhvach_Soul_King_Weapon.glb",
+      "triangles": 13598,
+      "lod1_triangles": 4406,
+      "lod2_triangles": 2726,
+      "weapon_triangles": 1712,
+      "weapon_lod1_triangles": 584,
+      "weapon_lod2_triangles": 408,
+      "materials": 7,
+      "embedded_textures": 10,
       "parts": [
         "Head",
         "Torso",
@@ -1040,18 +1671,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.742,
-        "y": 7.333,
+        "x": 5.823,
+        "y": 7.346,
         "z": 2.091
       },
       "weapon_dimensions": {
-        "x": 1.22,
-        "y": 5.89,
-        "z": 0.485
+        "x": 1.36,
+        "y": 6.16,
+        "z": 0.64
+      },
+      "attachments": {
+        "RightGrip": [
+          2.12,
+          2.67,
+          -0.1
+        ],
+        "BackSheath": [
+          0.0,
+          3.84,
+          0.78
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 373076,
-      "weapon_file_bytes": 32340,
+      "file_bytes": 1263012,
+      "weapon_file_bytes": 274716,
       "emissive": 0
     },
     {
@@ -1063,10 +1706,20 @@
       "region": "Dangay",
       "scale": 1.3,
       "path": "Bosses/Rift_Sovereign.glb",
+      "lod1_path": "LOD1/Bosses/Rift_Sovereign.glb",
+      "lod2_path": "LOD2/Bosses/Rift_Sovereign.glb",
       "weapon_type": "greatsword",
       "weapon_path": "Weapons/Rift_Sovereign_Weapon.glb",
-      "triangles": 5035,
-      "weapon_triangles": 366,
+      "weapon_lod1_path": "LOD1/Weapons/Rift_Sovereign_Weapon.glb",
+      "weapon_lod2_path": "LOD2/Weapons/Rift_Sovereign_Weapon.glb",
+      "triangles": 14039,
+      "lod1_triangles": 4847,
+      "lod2_triangles": 3167,
+      "weapon_triangles": 1712,
+      "weapon_lod1_triangles": 584,
+      "weapon_lod2_triangles": 408,
+      "materials": 9,
+      "embedded_textures": 14,
       "parts": [
         "Head",
         "Torso",
@@ -1076,18 +1729,30 @@
         "RightLeg"
       ],
       "dimensions": {
-        "x": 5.924,
-        "y": 7.566,
+        "x": 6.008,
+        "y": 7.579,
         "z": 2.318
       },
       "weapon_dimensions": {
-        "x": 1.22,
-        "y": 5.89,
-        "z": 0.485
+        "x": 1.36,
+        "y": 6.16,
+        "z": 0.64
+      },
+      "attachments": {
+        "RightGrip": [
+          2.18,
+          2.76,
+          -0.1
+        ],
+        "BackSheath": [
+          0.0,
+          3.96,
+          0.81
+        ]
       },
       "minY": 0.0,
-      "file_bytes": 410472,
-      "weapon_file_bytes": 32340,
+      "file_bytes": 1381348,
+      "weapon_file_bytes": 274716,
       "emissive": 0
     }
   ]

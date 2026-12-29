@@ -3,286 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soul Slayers — معرض المجسمات ثلاثية الأبعاد (30 شخصية)</title>
+  <title>Soul Slayers 3D v3 — معرض الإنتاج الكامل (30 شخصية + LODs + PBR)</title>
   <style>
     :root {
-      --bg: #0c0d10;
-      --panel: #14161b;
-      --panel-2: #1b1e25;
-      --border: #2a2e38;
-      --gold: #b09352;
-      --gold-dim: #7c683a;
-      --ivory: #e6dfd1;
-      --muted: #9297a3;
-      --danger: #8c4144;
-      --ok: #5c7a67;
+      --bg: #0b0c10; --panel: #13151b; --panel-2: #1b1e26; --border: #2a2f3a;
+      --gold: #b2934e; --gold-dim: #7d6738; --ivory: #e6dfd1; --muted: #9297a3; --ok: #5c7a67;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ivory);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      background: linear-gradient(180deg, #16181f 0%, #0e1014 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--ivory); min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(180deg, #171a22 0%, #0e1015 100%); border-bottom: 1px solid var(--border); padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-mark {
-      width: 38px; height: 38px;
-      border: 1px solid var(--gold);
-      background: #1b1d24;
-      display: grid; place-items: center;
-      font-weight: 800; color: var(--gold); letter-spacing: 1px;
-      border-radius: 6px;
-    }
-    .brand h1 { font-size: 1.15rem; font-weight: 700; color: var(--ivory); }
-    .brand p { font-size: 0.78rem; color: var(--muted); }
-    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      background: var(--panel-2);
-      color: var(--ivory);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .btn:hover { border-color: var(--gold); background: #222630; }
-    .btn-primary {
-      background: var(--gold);
-      color: #0e0f12;
-      border-color: var(--gold);
-      font-weight: 700;
-    }
-    .btn-primary:hover { background: #c4a661; }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 320px 1fr 300px;
-      gap: 0;
-      flex: 1;
-      min-height: calc(100vh - 73px);
-    }
-    @media (max-width: 1120px) {
-      .layout { grid-template-columns: 1fr; }
-      .viewer-wrap { min-height: 460px; }
-    }
-
-    /* Sidebar List */
-    .sidebar {
-      background: var(--panel);
-      border-left: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      max-height: calc(100vh - 73px);
-    }
-    .filters {
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .search-input {
-      width: 100%;
-      background: #0f1115;
-      border: 1px solid var(--border);
-      color: var(--ivory);
-      padding: 8px 10px;
-      border-radius: 6px;
-      font-size: 0.84rem;
-    }
-    .filter-row { display: flex; gap: 6px; }
-    .filter-row select, .tab-btn {
-      flex: 1;
-      background: #0f1115;
-      border: 1px solid var(--border);
-      color: var(--ivory);
-      padding: 6px 8px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: rgba(176, 147, 82, 0.16);
-      border-color: var(--gold);
-      color: var(--gold);
-      font-weight: 600;
-    }
-    .roster {
-      overflow-y: auto;
-      flex: 1;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .card-item {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #101216;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
+    .brand-mark { width: 38px; height: 38px; border: 1px solid var(--gold); background: #1b1d24; display: grid; place-items: center; font-weight: 800; color: var(--gold); border-radius: 6px; }
+    .brand h1 { font-size: 1.1rem; font-weight: 700; }
+    .brand p { font-size: 0.76rem; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { background: var(--panel-2); color: var(--ivory); border: 1px solid var(--border); padding: 7px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { border-color: var(--gold); background: #222733; }
+    .btn-primary { background: var(--gold); color: #0e0f12; border-color: var(--gold); font-weight: 700; }
+    .btn-primary:hover { background: #c5a65e; }
+    .layout { display: grid; grid-template-columns: 310px 1fr 310px; flex: 1; min-height: calc(100vh - 68px); }
+    @media (max-width: 1120px) { .layout { grid-template-columns: 1fr; } .viewer-wrap { min-height: 480px; } }
+    .sidebar { background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; max-height: calc(100vh - 68px); }
+    .filters { padding: 11px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+    .search-input, .filter-row select, .tab-btn { background: #0f1116; border: 1px solid var(--border); color: var(--ivory); padding: 6px 8px; border-radius: 6px; font-size: 0.78rem; }
+    .search-input { width: 100%; }
+    .filter-row { display: flex; gap: 5px; }
+    .filter-row select, .tab-btn { flex: 1; cursor: pointer; }
+    .tab-btn.active { background: rgba(178,147,78,0.16); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+    .roster { overflow-y: auto; flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .card-item { padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; background: #101216; cursor: pointer; transition: all 0.14s; }
     .card-item:hover { border-color: var(--gold-dim); background: #181b22; }
-    .card-item.active {
-      border-color: var(--gold);
-      background: rgba(176, 147, 82, 0.11);
-    }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .card-name { font-weight: 600; font-size: 0.88rem; }
-    .badge {
-      font-size: 0.68rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .badge-boss { border-color: var(--gold-dim); color: var(--gold); background: rgba(176,147,82,0.1); }
-    .badge-enemy { border-color: #3a404d; color: #b5bac2; }
-    .card-meta { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
-
-    /* 3D Viewer */
-    .viewer-wrap {
-      position: relative;
-      background: radial-gradient(circle at 50% 35%, #20242d 0%, #0d0e12 75%);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    #canvas-container { flex: 1; width: 100%; height: 100%; position: relative; }
-    .viewer-hud {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      left: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      pointer-events: none;
-      gap: 10px;
-    }
-    .viewer-title {
-      background: rgba(16, 18, 23, 0.82);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 8px;
-      backdrop-filter: blur(6px);
-      pointer-events: auto;
-    }
-    .viewer-title h2 { font-size: 1.05rem; color: var(--ivory); }
-    .viewer-title span { font-size: 0.76rem; color: var(--gold); }
-    .controls-bar {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      background: rgba(16, 18, 23, 0.88);
-      border: 1px solid var(--border);
-      padding: 6px;
-      border-radius: 8px;
-      backdrop-filter: blur(6px);
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 95%;
-    }
-    .ctrl-btn {
-      background: #1b1e26;
-      color: var(--ivory);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 5px;
-      font-size: 0.74rem;
-      cursor: pointer;
-    }
+    .card-item.active { border-color: var(--gold); background: rgba(178,147,78,0.11); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .card-name { font-weight: 600; font-size: 0.85rem; }
+    .badge { font-size: 0.66rem; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); color: var(--muted); }
+    .badge-boss { border-color: var(--gold-dim); color: var(--gold); background: rgba(178,147,78,0.1); }
+    .card-meta { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+    .viewer-wrap { position: relative; background: #0f1116; display: flex; flex-direction: column; overflow: hidden; }
+    #canvas-container { flex: 1; width: 100%; height: 100%; }
+    .viewer-hud { position: absolute; top: 12px; right: 12px; left: 12px; display: flex; justify-content: space-between; pointer-events: none; gap: 8px; flex-wrap: wrap; }
+    .viewer-title, .env-bar { background: rgba(15,17,22,0.84); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; backdrop-filter: blur(6px); pointer-events: auto; }
+    .viewer-title h2 { font-size: 1rem; }
+    .viewer-title span { font-size: 0.74rem; color: var(--gold); }
+    .env-bar { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .controls-bar { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; background: rgba(15,17,22,0.88); border: 1px solid var(--border); padding: 6px; border-radius: 8px; backdrop-filter: blur(6px); flex-wrap: wrap; justify-content: center; max-width: 96%; }
+    .ctrl-btn { background: #1b1f27; color: var(--ivory); border: 1px solid var(--border); padding: 5px 9px; border-radius: 5px; font-size: 0.72rem; cursor: pointer; }
     .ctrl-btn:hover, .ctrl-btn.active { border-color: var(--gold); color: var(--gold); }
-    .loader-msg {
-      position: absolute;
-      inset: 0;
-      display: none;
-      place-items: center;
-      color: var(--gold);
-      font-size: 0.92rem;
-      background: rgba(12, 13, 16, 0.45);
-      pointer-events: none;
-    }
-
-    /* Specs Panel */
-    .specs {
-      background: var(--panel);
-      border-right: 1px solid var(--border);
-      padding: 16px;
-      overflow-y: auto;
-      max-height: calc(100vh - 73px);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .specs h3 {
-      font-size: 0.88rem;
-      color: var(--gold);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-    }
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .stat {
-      background: #101216;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-    }
-    .stat-label { font-size: 0.7rem; color: var(--muted); }
-    .stat-val { font-size: 0.9rem; font-weight: 700; margin-top: 2px; color: var(--ivory); }
-    .parts-list { display: flex; flex-wrap: wrap; gap: 5px; }
-    .part-chip {
-      font-size: 0.72rem;
-      padding: 3px 7px;
-      border-radius: 4px;
-      background: #1b1e25;
-      border: 1px solid var(--border);
-      color: var(--ivory);
-      direction: ltr;
-    }
-    .pbr-ok {
-      border: 1px solid var(--ok);
-      background: rgba(92, 122, 103, 0.14);
-      color: #a9c7b4;
-      padding: 8px 10px;
-      border-radius: 6px;
-      font-size: 0.76rem;
-    }
-    .dl-group { display: flex; flex-direction: column; gap: 6px; }
+    .loader-msg { position: absolute; inset: 0; display: none; place-items: center; color: var(--gold); font-size: 0.9rem; background: rgba(12,13,16,0.48); pointer-events: none; }
+    .specs { background: var(--panel); border-right: 1px solid var(--border); padding: 14px; overflow-y: auto; max-height: calc(100vh - 68px); display: flex; flex-direction: column; gap: 12px; }
+    .specs h3 { font-size: 0.85rem; color: var(--gold); border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+    .stat { background: #101216; border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; }
+    .stat-label { font-size: 0.68rem; color: var(--muted); }
+    .stat-val { font-size: 0.85rem; font-weight: 700; margin-top: 2px; }
+    .parts-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+    .part-chip { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: #1b1e25; border: 1px solid var(--border); direction: ltr; }
+    .pbr-ok { border: 1px solid var(--ok); background: rgba(92,122,103,0.14); color: #a9c7b4; padding: 8px 10px; border-radius: 6px; font-size: 0.74rem; line-height: 1.5; }
+    .dl-group { display: flex; flex-direction: column; gap: 6px; margin-top: 7px; }
     .dl-group .btn { justify-content: center; }
   </style>
   <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    }
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
   </script>
 </head>
 <body>
@@ -290,11 +71,12 @@
     <div class="brand">
       <div class="brand-mark">SS</div>
       <div>
-        <h1>Soul Slayers — معرض المجسمات ثلاثية الأبعاد</h1>
-        <p>17 عدو • 13 زعيم • 30 سلاح منفصل • R6 Modular • PBR Matte Only</p>
+        <h1>Soul Slayers 3D v3 — معرض الإنتاج الكامل</h1>
+        <p>17 عدو • 13 زعيم • 30 سلاح • PBR Textures مدمجة • LOD0 / LOD1 / LOD2 • Roblox R6 Modular</p>
       </div>
     </div>
     <div class="header-actions">
+      <a class="btn" href="./TECHNICAL_REPORT.md" target="_blank">📋 التقرير التقني</a>
       <a class="btn" href="./manifest.json" download>📄 manifest.json</a>
       <a class="btn btn-primary" href="./SoulSlayers_3D_Assets.zip" download>⬇ تحميل الحزمة الكاملة (.ZIP)</a>
     </div>
@@ -329,7 +111,17 @@
       <div class="viewer-hud">
         <div class="viewer-title">
           <h2 id="vName">اختر شخصية</h2>
-          <span id="vSub">Soul Slayers 3D</span>
+          <span id="vSub">Soul Slayers 3D v3</span>
+        </div>
+        <div class="env-bar">
+          <button class="ctrl-btn active" data-lod="0">LOD0</button>
+          <button class="ctrl-btn" data-lod="1">LOD1</button>
+          <button class="ctrl-btn" data-lod="2">LOD2</button>
+          <span style="color:#3a404d">|</span>
+          <button class="ctrl-btn active" data-env="arena">ساحة زعيم</button>
+          <button class="ctrl-btn" data-env="day">نهاري</button>
+          <button class="ctrl-btn" data-env="night">ليلي</button>
+          <button class="ctrl-btn" data-env="fog">ضباب</button>
         </div>
       </div>
       <div class="controls-bar">
@@ -337,43 +129,51 @@
         <button class="ctrl-btn" data-cam="side">جانبي</button>
         <button class="ctrl-btn" data-cam="back">خلف (+Z)</button>
         <button class="ctrl-btn" data-cam="hero">3/4</button>
-        <button class="ctrl-btn active" id="toggleWeapon">إظهار السلاح</button>
-        <button class="ctrl-btn active" id="toggleRotate">دوران تلقائي</button>
+        <button class="ctrl-btn" data-cam="face">الوجه</button>
+        <button class="ctrl-btn" data-cam="game">مسافة اللعب</button>
+        <span style="color:#3a404d">|</span>
+        <button class="ctrl-btn active" data-pose="idle">Idle</button>
+        <button class="ctrl-btn" data-pose="attack">Attack</button>
+        <button class="ctrl-btn active" id="toggleWeapon">السلاح</button>
+        <button class="ctrl-btn active" id="toggleRotate">دوران</button>
         <button class="ctrl-btn" id="toggleWire">Wireframe</button>
       </div>
     </main>
 
     <aside class="specs">
       <div>
-        <h3>المواصفات التقنية</h3>
-        <div class="stat-grid" style="margin-top:8px">
+        <h3>المواصفات التقنية (v3)</h3>
+        <div class="stat-grid">
           <div class="stat"><div class="stat-label">النوع</div><div class="stat-val" id="sType">—</div></div>
           <div class="stat"><div class="stat-label">المستوى</div><div class="stat-val" id="sLevel">—</div></div>
           <div class="stat"><div class="stat-label">الفصيلة</div><div class="stat-val" id="sFaction">—</div></div>
           <div class="stat"><div class="stat-label">المنطقة</div><div class="stat-val" id="sRegion">—</div></div>
-          <div class="stat"><div class="stat-label">مضلعات الشخصية</div><div class="stat-val" id="sTris">—</div></div>
+          <div class="stat"><div class="stat-label">مضلعات LOD0</div><div class="stat-val" id="sTris">—</div></div>
+          <div class="stat"><div class="stat-label">LOD1 / LOD2</div><div class="stat-val" id="sLods">—</div></div>
           <div class="stat"><div class="stat-label">مضلعات السلاح</div><div class="stat-val" id="sWTris">—</div></div>
+          <div class="stat"><div class="stat-label">الخامات / الصور</div><div class="stat-val" id="sMats">—</div></div>
           <div class="stat"><div class="stat-label">التكبير (Scale)</div><div class="stat-val" id="sScale">—</div></div>
-          <div class="stat"><div class="stat-label">نوع السلاح</div><div class="stat-val" id="sWType">—</div></div>
+          <div class="stat"><div class="stat-label">RightGrip</div><div class="stat-val" id="sGrip" style="font-size:0.74rem;direction:ltr">—</div></div>
         </div>
       </div>
 
       <div>
         <h3>أجزاء الهيكل (R6 Modular)</h3>
-        <div id="sParts" class="parts-list" style="margin-top:8px"></div>
+        <div id="sParts" class="parts-list"></div>
       </div>
 
       <div class="pbr-ok">
-        ✓ <strong>PBR Matte Only</strong> — لا يوجد Neon أو Emission<br/>
-        ✓ <code>emissiveFactor = [0, 0, 0]</code><br/>
-        ✓ الأقدام ملامسة للصفر (<code>Y = 0</code>) وموجهة للأمام (<code>-Z</code>)
+        ✓ <strong>Stylized PBR Matte</strong> + BaseColor &amp; Normal مدمجة<br/>
+        ✓ <code>emissiveFactor = [0, 0, 0]</code> (بدون Neon)<br/>
+        ✓ <code>+Y Up / Facing -Z / Feet Y = 0.0</code><br/>
+        ✓ QA: <strong>PASS (30/30)</strong>
       </div>
 
       <div>
         <h3>التحميل المباشر</h3>
-        <div class="dl-group" style="margin-top:8px">
-          <a id="dlChar" class="btn btn-primary" href="#" download>⬇ تحميل مجسم الشخصية (.GLB)</a>
-          <a id="dlWpn" class="btn" href="#" download>⚔ تحميل مجسم السلاح (.GLB)</a>
+        <div class="dl-group">
+          <a id="dlChar" class="btn btn-primary" href="#" download>⬇ تحميل الشخصية (LOD0 .GLB)</a>
+          <a id="dlWpn" class="btn" href="#" download>⚔ تحميل السلاح (LOD0 .GLB)</a>
         </div>
       </div>
     </aside>
@@ -388,84 +188,92 @@
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0f1116);
 
-    const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
-    camera.position.set(4.2, 4.2, -7.8);
+    const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 120);
+    camera.position.set(4.5, 4.1, -8.0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(0, 2.7, 0);
     controls.enableDamping = true;
     controls.autoRotate = true;
-    controls.autoRotateSpeed = 1.4;
+    controls.autoRotateSpeed = 1.25;
     controls.update();
 
-    // Matte PBR Studio Lighting (No Neon)
     const hemi = new THREE.HemisphereLight(0xeae6dc, 0x262930, 1.15);
-    scene.add(hemi);
-    const key = new THREE.DirectionalLight(0xfff5e4, 1.45);
+    const key = new THREE.DirectionalLight(0xfff5e4, 1.5);
     key.position.set(6, 10, -8);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(0xaab4c7, 0.65);
+    const rim = new THREE.DirectionalLight(0x9fb0c9, 0.7);
     rim.position.set(-7, 6, 8);
-    scene.add(rim);
+    scene.add(hemi, key, rim);
 
-    // Subtle ground grid
-    const grid = new THREE.GridHelper(18, 18, 0x3b3f4a, 0x1d2027);
+    const grid = new THREE.GridHelper(22, 22, 0x3b3f4a, 0x1d2027);
     scene.add(grid);
 
+    function setEnv(mode) {
+      if (mode === 'day') {
+        scene.background = new THREE.Color(0xc8d2dd); scene.fog = null;
+        hemi.intensity = 1.5; key.color.setHex(0xffffff); key.intensity = 1.8; rim.intensity = 0.55;
+      } else if (mode === 'night') {
+        scene.background = new THREE.Color(0x090c14); scene.fog = new THREE.FogExp2(0x090c14, 0.035);
+        hemi.intensity = 0.65; key.color.setHex(0xaec4e8); key.intensity = 1.1; rim.intensity = 0.9;
+      } else if (mode === 'fog') {
+        scene.background = new THREE.Color(0x2a2f38); scene.fog = new THREE.Fog(0x2a2f38, 6, 22);
+        hemi.intensity = 1.0; key.color.setHex(0xd8dfe8); key.intensity = 1.0; rim.intensity = 0.7;
+      } else {
+        scene.background = new THREE.Color(0x0f1116); scene.fog = null;
+        hemi.intensity = 1.15; key.color.setHex(0xfff5e4); key.intensity = 1.5; rim.intensity = 0.7;
+      }
+    }
+
     const loader = new GLTFLoader();
-    let currentChar = null;
-    let currentWpn = null;
-    let showWeapon = true;
-    let wireframe = false;
+    let currentChar = null, currentWpn = null, currentEntry = null;
+    let showWeapon = true, wireframe = false, currentLod = 0, currentPose = 'idle';
+    let clock = new THREE.Clock();
 
     function applyWireframe(obj) {
       if (!obj) return;
-      obj.traverse(child => {
-        if (child.isMesh && child.material) {
-          const mats = Array.isArray(child.material) ? child.material : [child.material];
-          mats.forEach(m => { m.wireframe = wireframe; });
+      obj.traverse(c => {
+        if (c.isMesh && c.material) {
+          (Array.isArray(c.material) ? c.material : [c.material]).forEach(m => { m.wireframe = wireframe; });
         }
       });
     }
 
     function setCameraPreset(preset) {
-      const target = new THREE.Vector3(0, 2.7, 0);
-      controls.target.copy(target);
-      if (preset === 'front') camera.position.set(0, 3.0, -8.8);
-      else if (preset === 'back') camera.position.set(0, 3.0, 8.8);
-      else if (preset === 'side') camera.position.set(8.8, 3.0, 0);
-      else camera.position.set(4.5, 4.1, -7.8);
+      if (preset === 'front') { controls.target.set(0, 2.8, 0); camera.position.set(0, 3.0, -8.8); }
+      else if (preset === 'back') { controls.target.set(0, 2.8, 0); camera.position.set(0, 3.0, 8.8); }
+      else if (preset === 'side') { controls.target.set(0, 2.8, 0); camera.position.set(8.8, 3.0, 0); }
+      else if (preset === 'face') { controls.target.set(0, 4.7, 0); camera.position.set(0.6, 4.9, -3.1); }
+      else if (preset === 'game') { controls.target.set(0, 2.8, 0); camera.position.set(3.5, 6.2, -13.5); }
+      else { controls.target.set(0, 2.7, 0); camera.position.set(4.5, 4.1, -8.0); }
       controls.update();
     }
 
-    let manifestData = [];
-    let selectedId = null;
+    let manifestData = [], selectedId = null;
 
-    async function loadCharacter(entry) {
-      selectedId = entry.id;
-      document.querySelectorAll('.card-item').forEach(el => {
-        el.classList.toggle('active', el.dataset.id === entry.id);
-      });
+    async function loadCharacter(entry, lod = currentLod) {
+      currentEntry = entry; selectedId = entry.id;
+      document.querySelectorAll('.card-item').forEach(el => el.classList.toggle('active', el.dataset.id === entry.id));
       document.getElementById('loaderMsg').style.display = 'grid';
 
-      // Update HUD + Specs
       document.getElementById('vName').textContent = entry.name;
-      document.getElementById('vSub').textContent = `${entry.type} • Lv.${entry.level} • ${entry.faction} • ${entry.region}`;
+      document.getElementById('vSub').textContent = `${entry.type} • Lv.${entry.level} • ${entry.faction} • ${entry.region} • LOD${lod}`;
       document.getElementById('sType').textContent = entry.type === 'Boss' ? 'زعيم (Boss)' : 'عدو (Enemy)';
       document.getElementById('sLevel').textContent = `Lv.${entry.level}`;
       document.getElementById('sFaction').textContent = entry.faction;
       document.getElementById('sRegion').textContent = entry.region;
       document.getElementById('sTris').textContent = `${entry.triangles.toLocaleString()} tris`;
+      document.getElementById('sLods').textContent = `${entry.lod1_triangles.toLocaleString()} / ${entry.lod2_triangles.toLocaleString()}`;
       document.getElementById('sWTris').textContent = `${entry.weapon_triangles.toLocaleString()} tris`;
+      document.getElementById('sMats').textContent = `${entry.materials} mat / ${entry.embedded_textures} tex`;
       document.getElementById('sScale').textContent = `${entry.scale}x`;
-      document.getElementById('sWType').textContent = entry.weapon_type;
+      document.getElementById('sGrip').textContent = `[${entry.attachments.RightGrip.join(', ')}]`;
       document.getElementById('sParts').innerHTML = entry.parts.map(p => `<span class="part-chip">${p}</span>`).join('');
       document.getElementById('dlChar').href = `./${entry.path}`;
       document.getElementById('dlWpn').href = `./${entry.weapon_path}`;
@@ -473,29 +281,25 @@
       if (currentChar) { scene.remove(currentChar); currentChar = null; }
       if (currentWpn) { scene.remove(currentWpn); currentWpn = null; }
 
+      const cPath = lod === 0 ? entry.path : (lod === 1 ? entry.lod1_path : entry.lod2_path);
+      const wPath = lod === 0 ? entry.weapon_path : (lod === 1 ? entry.weapon_lod1_path : entry.weapon_lod2_path);
+
       try {
-        const gltf = await loader.loadAsync(`./${entry.path}`);
+        const [gltf, wGltf] = await Promise.all([loader.loadAsync(`./${cPath}`), loader.loadAsync(`./${wPath}`)]);
         currentChar = gltf.scene;
         applyWireframe(currentChar);
         scene.add(currentChar);
 
-        const wGltf = await loader.loadAsync(`./${entry.weapon_path}`);
         currentWpn = wGltf.scene;
-        currentWpn.position.set(2.4 * (entry.scale || 1), 0, -0.35);
+        currentWpn.position.set(2.45 * (entry.scale || 1), 0, -0.35);
         currentWpn.visible = showWeapon;
         applyWireframe(currentWpn);
         scene.add(currentWpn);
-      } catch (err) {
-        console.error('GLB load error:', err);
-      } finally {
-        document.getElementById('loaderMsg').style.display = 'none';
-      }
+      } catch (err) { console.error(err); }
+      finally { document.getElementById('loaderMsg').style.display = 'none'; }
     }
 
-    let typeFilter = 'ALL';
-    let factionFilter = 'ALL';
-    let query = '';
-
+    let typeFilter = 'ALL', factionFilter = 'ALL', query = '';
     function renderRoster() {
       const box = document.getElementById('roster');
       const filtered = manifestData.filter(c => {
@@ -508,54 +312,38 @@
         <div class="card-item ${c.id === selectedId ? 'active' : ''}" data-id="${c.id}">
           <div class="card-top">
             <span class="card-name">${c.name}</span>
-            <span class="badge ${c.type === 'Boss' ? 'badge-boss' : 'badge-enemy'}">${c.type === 'Boss' ? 'BOSS' : 'Lv.' + c.level}</span>
+            <span class="badge ${c.type === 'Boss' ? 'badge-boss' : ''}">${c.type === 'Boss' ? 'BOSS' : 'Lv.' + c.level}</span>
           </div>
           <div class="card-meta">${c.faction} • ${c.region} • ${c.triangles.toLocaleString()} tris</div>
         </div>
       `).join('');
       box.querySelectorAll('.card-item').forEach(el => {
-        el.onclick = () => {
-          const item = manifestData.find(x => x.id === el.dataset.id);
-          if (item) loadCharacter(item);
-        };
+        el.onclick = () => { const item = manifestData.find(x => x.id === el.dataset.id); if (item) loadCharacter(item); };
       });
     }
 
-    // UI Bindings
-    document.getElementById('search').addEventListener('input', e => {
-      query = e.target.value.trim().toLowerCase();
-      renderRoster();
-    });
-    document.getElementById('factionFilter').addEventListener('change', e => {
-      factionFilter = e.target.value;
-      renderRoster();
-    });
+    document.getElementById('search').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); renderRoster(); });
+    document.getElementById('factionFilter').addEventListener('change', e => { factionFilter = e.target.value; renderRoster(); });
     document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); typeFilter = btn.dataset.type; renderRoster(); };
+    });
+    document.querySelectorAll('[data-cam]').forEach(btn => btn.onclick = () => setCameraPreset(btn.dataset.cam));
+    document.querySelectorAll('[data-env]').forEach(btn => {
+      btn.onclick = () => { document.querySelectorAll('[data-env]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); setEnv(btn.dataset.env); };
+    });
+    document.querySelectorAll('[data-lod]').forEach(btn => {
       btn.onclick = () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        typeFilter = btn.dataset.type;
-        renderRoster();
+        document.querySelectorAll('[data-lod]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); currentLod = Number(btn.dataset.lod);
+        if (currentEntry) loadCharacter(currentEntry, currentLod);
       };
     });
-    document.querySelectorAll('[data-cam]').forEach(btn => {
-      btn.onclick = () => setCameraPreset(btn.dataset.cam);
+    document.querySelectorAll('[data-pose]').forEach(btn => {
+      btn.onclick = () => { document.querySelectorAll('[data-pose]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentPose = btn.dataset.pose; };
     });
-    document.getElementById('toggleWeapon').onclick = function() {
-      showWeapon = !showWeapon;
-      this.classList.toggle('active', showWeapon);
-      if (currentWpn) currentWpn.visible = showWeapon;
-    };
-    document.getElementById('toggleRotate').onclick = function() {
-      controls.autoRotate = !controls.autoRotate;
-      this.classList.toggle('active', controls.autoRotate);
-    };
-    document.getElementById('toggleWire').onclick = function() {
-      wireframe = !wireframe;
-      this.classList.toggle('active', wireframe);
-      applyWireframe(currentChar);
-      applyWireframe(currentWpn);
-    };
+    document.getElementById('toggleWeapon').onclick = function() { showWeapon = !showWeapon; this.classList.toggle('active', showWeapon); if (currentWpn) currentWpn.visible = showWeapon; };
+    document.getElementById('toggleRotate').onclick = function() { controls.autoRotate = !controls.autoRotate; this.classList.toggle('active', controls.autoRotate); };
+    document.getElementById('toggleWire').onclick = function() { wireframe = !wireframe; this.classList.toggle('active', wireframe); applyWireframe(currentChar); applyWireframe(currentWpn); };
 
     window.addEventListener('resize', () => {
       camera.aspect = container.clientWidth / container.clientHeight;
@@ -565,19 +353,26 @@
 
     function animate() {
       requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      if (currentChar) {
+        if (currentPose === 'idle') {
+          currentChar.position.y = Math.sin(t * 2.0) * 0.04;
+          currentChar.rotation.x = 0;
+        } else if (currentPose === 'attack') {
+          currentChar.position.y = Math.abs(Math.sin(t * 4.5)) * 0.08;
+          currentChar.rotation.x = -0.14 + Math.sin(t * 5.0) * 0.16;
+        }
+      }
       controls.update();
       renderer.render(scene, camera);
     }
     animate();
 
-    // Load manifest & first boss
     const res = await fetch('./manifest.json');
     const manifest = await res.json();
     manifestData = manifest.characters;
     renderRoster();
-    if (manifestData.length > 0) {
-      loadCharacter(manifestData.find(x => x.type === 'Boss') || manifestData[0]);
-    }
+    if (manifestData.length > 0) loadCharacter(manifestData.find(x => x.type === 'Boss') || manifestData[0]);
   </script>
 </body>
 </html>

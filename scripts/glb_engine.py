@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-Soul Slayers 3D - Procedural R6 Modular GLB Generator Engine
-Pure Python 3.12 glTF 2.0 Binary (.glb) exporter.
-Strictly PBR Matte Only (emissiveFactor = [0, 0, 0]).
+Soul Slayers 3D v3 — Procedural R6 Modular GLB Engine
+Pure Python 3.12 glTF 2.0 Binary (.glb) exporter with EMBEDDED stylized PBR textures
+(BaseColor, MetallicRoughness, Normal).
+Strictly PBR Matte Base (emissiveFactor = [0, 0, 0]).
 Orientation: +Y Up, facing -Z (Roblox forward), feet grounded at Y = 0.
 """
 
 import json
 import math
 import struct
-from typing import Dict, List, Tuple, Optional
+from typing import Dict, List, Optional, Tuple
 
 Vec3 = Tuple[float, float, float]
 
@@ -20,10 +21,6 @@ def v_add(a: Vec3, b: Vec3) -> Vec3:
 
 def v_sub(a: Vec3, b: Vec3) -> Vec3:
     return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
-
-
-def v_scale(a: Vec3, s: float) -> Vec3:
-    return (a[0] * s, a[1] * s, a[2] * s)
 
 
 def v_cross(a: Vec3, b: Vec3) -> Vec3:
@@ -60,7 +57,7 @@ def rot_xyz(p: Vec3, rx: float, ry: float, rz: float) -> Vec3:
 
 
 class Material:
-    """Strictly PBR Matte Material (emissive always [0, 0, 0])."""
+    """Strictly PBR Matte Material (emissive always [0, 0, 0]) with optional texture key."""
 
     def __init__(
         self,
@@ -69,13 +66,14 @@ class Material:
         roughness: float = 0.85,
         metallic: float = 0.05,
         alpha: float = 1.0,
+        tex_key: Optional[str] = None,
     ):
         self.name = name
         h = hex_color.lstrip("#")
         r = int(h[0:2], 16) / 255.0
         g = int(h[2:4], 16) / 255.0
         b = int(h[4:6], 16) / 255.0
-        # Convert sRGB hex to linear for glTF baseColorFactor
+
         def srgb_to_lin(c: float) -> float:
             return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 
@@ -86,27 +84,13 @@ class Material:
             round(alpha, 4),
         ]
         self.hex_color = hex_color
-        # Enforce matte bounds (no glossy mirror or neon)
-        self.roughness = max(0.42, min(0.98, roughness))
+        self.roughness = max(0.38, min(0.98, roughness))
         self.metallic = max(0.0, min(0.88, metallic))
         self.emissive = [0.0, 0.0, 0.0]
-
-    def to_gltf(self) -> dict:
-        return {
-            "name": self.name,
-            "pbrMetallicRoughness": {
-                "baseColorFactor": self.base_color,
-                "metallicFactor": self.metallic,
-                "roughnessFactor": self.roughness,
-            },
-            "emissiveFactor": [0.0, 0.0, 0.0],
-            "doubleSided": False,
-        }
+        self.tex_key = tex_key
 
 
 class MeshPart:
-    """A single sub-mesh sharing one material inside an R6 node."""
-
     def __init__(self, material_name: str):
         self.material_name = material_name
         self.positions: List[Vec3] = []
@@ -130,26 +114,11 @@ class MeshPart:
         self.uvs.extend([uv0, uv1, uv2, uv3])
         self.indices.extend([base, base + 1, base + 2, base, base + 2, base + 3])
 
-    def transform(self, offset: Vec3 = (0, 0, 0), rot: Vec3 = (0, 0, 0), scale: float = 1.0):
-        rx, ry, rz = rot
-        new_pos = []
-        new_nrm = []
-        for p, n in zip(self.positions, self.normals):
-            sp = (p[0] * scale, p[1] * scale, p[2] * scale)
-            rp = rot_xyz(sp, rx, ry, rz)
-            new_pos.append(v_add(rp, offset))
-            rn = rot_xyz(n, rx, ry, rz)
-            new_nrm.append(v_norm(rn))
-        self.positions = new_pos
-        self.normals = new_nrm
-
     def tri_count(self) -> int:
         return len(self.indices) // 3
 
 
 class R6Node:
-    """Modular R6 body part containing one or more MeshParts grouped by material."""
-
     def __init__(self, name: str):
         self.name = name
         self.parts: Dict[str, MeshPart] = {}
@@ -162,14 +131,7 @@ class R6Node:
     def tri_count(self) -> int:
         return sum(p.tri_count() for p in self.parts.values())
 
-    def add_box(
-        self,
-        mat: str,
-        center: Vec3,
-        size: Vec3,
-        rot: Vec3 = (0, 0, 0),
-        subdiv: int = 1,
-    ):
+    def add_box(self, mat: str, center: Vec3, size: Vec3, rot: Vec3 = (0, 0, 0), subdiv: int = 1):
         part = self.get_part(mat)
         hx, hy, hz = size[0] * 0.5, size[1] * 0.5, size[2] * 0.5
         rx, ry, rz = rot
@@ -178,17 +140,11 @@ class R6Node:
             return v_add(rot_xyz(p, rx, ry, rz), center)
 
         faces = [
-            # +Z (back)
             ((-hx, -hy, hz), (hx, -hy, hz), (hx, hy, hz), (-hx, hy, hz)),
-            # -Z (front)
             ((hx, -hy, -hz), (-hx, -hy, -hz), (-hx, hy, -hz), (hx, hy, -hz)),
-            # +X (right)
             ((hx, -hy, hz), (hx, -hy, -hz), (hx, hy, -hz), (hx, hy, hz)),
-            # -X (left)
             ((-hx, -hy, -hz), (-hx, -hy, hz), (-hx, hy, hz), (-hx, hy, -hz)),
-            # +Y (top)
             ((-hx, hy, hz), (hx, hy, hz), (hx, hy, -hz), (-hx, hy, -hz)),
-            # -Y (bottom)
             ((-hx, -hy, -hz), (hx, -hy, -hz), (hx, -hy, hz), (-hx, -hy, hz)),
         ]
         n = max(1, subdiv)
@@ -245,12 +201,11 @@ class R6Node:
                 a1 = (2.0 * math.pi * (s + 1)) / segments
                 c0, s0 = math.cos(a0), math.sin(a0)
                 c1, s1 = math.cos(a1), math.sin(a1)
-                p0 = xform((c0 * rad0, y0, s0 * rad0))
-                p1 = xform((c1 * rad0, y0, s1 * rad0))
-                p2 = xform((c1 * rad1, y1, s1 * rad1))
-                p3 = xform((c0 * rad1, y1, s0 * rad1))
                 part.add_quad(
-                    p0, p1, p2, p3,
+                    xform((c0 * rad0, y0, s0 * rad0)),
+                    xform((c1 * rad0, y0, s1 * rad0)),
+                    xform((c1 * rad1, y1, s1 * rad1)),
+                    xform((c0 * rad1, y1, s0 * rad1)),
                     (s / segments, t0), ((s + 1) / segments, t0),
                     ((s + 1) / segments, t1), (s / segments, t1),
                 )
@@ -271,15 +226,7 @@ class R6Node:
                 p1 = xform((math.cos(a1) * r_bottom, -hy, math.sin(a1) * r_bottom))
                 part.add_tri(bot_c, p0, p1, (0.5, 0.5), (0, 0.5), (0.5, 0))
 
-    def add_sphere(
-        self,
-        mat: str,
-        center: Vec3,
-        radii: Vec3,
-        segs: int = 12,
-        rings: int = 8,
-        rot: Vec3 = (0, 0, 0),
-    ):
+    def add_sphere(self, mat: str, center: Vec3, radii: Vec3, segs: int = 12, rings: int = 8, rot: Vec3 = (0, 0, 0)):
         part = self.get_part(mat)
         rx, ry, rz = rot
         sx, sy, sz = radii
@@ -295,45 +242,26 @@ class R6Node:
             for j in range(segs):
                 th0 = 2.0 * math.pi * j / segs
                 th1 = 2.0 * math.pi * (j + 1) / segs
-                p0 = xform((cp0 * math.cos(th0) * sx, sp0 * sy, cp0 * math.sin(th0) * sz))
-                p1 = xform((cp0 * math.cos(th1) * sx, sp0 * sy, cp0 * math.sin(th1) * sz))
-                p2 = xform((cp1 * math.cos(th1) * sx, sp1 * sy, cp1 * math.sin(th1) * sz))
-                p3 = xform((cp1 * math.cos(th0) * sx, sp1 * sy, cp1 * math.sin(th0) * sz))
                 part.add_quad(
-                    p0, p1, p2, p3,
+                    xform((cp0 * math.cos(th0) * sx, sp0 * sy, cp0 * math.sin(th0) * sz)),
+                    xform((cp0 * math.cos(th1) * sx, sp0 * sy, cp0 * math.sin(th1) * sz)),
+                    xform((cp1 * math.cos(th1) * sx, sp1 * sy, cp1 * math.sin(th1) * sz)),
+                    xform((cp1 * math.cos(th0) * sx, sp1 * sy, cp1 * math.sin(th0) * sz)),
                     (j / segs, i / rings), ((j + 1) / segs, i / rings),
                     ((j + 1) / segs, (i + 1) / rings), (j / segs, (i + 1) / rings),
                 )
 
-    def add_cone(
-        self,
-        mat: str,
-        center: Vec3,
-        radius: float,
-        height: float,
-        segs: int = 8,
-        rot: Vec3 = (0, 0, 0),
-    ):
+    def add_cone(self, mat: str, center: Vec3, radius: float, height: float, segs: int = 8, rot: Vec3 = (0, 0, 0)):
         self.add_cylinder(mat, center, radius, 0.002, height, segs, rot, rings=1, cap_bottom=True, cap_top=False)
 
-    def add_curved_horn(
-        self,
-        mat: str,
-        base: Vec3,
-        length: float,
-        r_base: float,
-        curve_dir: Vec3,
-        segs: int = 7,
-        steps: int = 6,
-    ):
+    def add_curved_horn(self, mat: str, base: Vec3, length: float, r_base: float, curve_dir: Vec3, segs: int = 8, steps: int = 6):
         part = self.get_part(mat)
         rings_pts = []
         for i in range(steps + 1):
             t = i / steps
             r = r_base * (1.0 - 0.88 * t)
-            # Quadratic curve upward + outward
-            cx = base[0] + curve_dir[0] * length * t + 0.15 * length * t * t * (1 if curve_dir[0] >= 0 else -1)
-            cy = base[1] + curve_dir[1] * length * t + 0.35 * length * t * t
+            cx = base[0] + curve_dir[0] * length * t + 0.16 * length * t * t * (1 if curve_dir[0] >= 0 else -1)
+            cy = base[1] + curve_dir[1] * length * t + 0.36 * length * t * t
             cz = base[2] + curve_dir[2] * length * t
             ring = []
             for s in range(segs):
@@ -350,17 +278,7 @@ class R6Node:
                     ((s + 1) / segs, (i + 1) / steps), (s / segs, (i + 1) / steps),
                 )
 
-    def add_wing_panel(
-        self,
-        mat: str,
-        origin: Vec3,
-        side: int,  # -1 left, +1 right
-        span: float = 1.6,
-        height: float = 1.3,
-        thickness: float = 0.05,
-        folds: int = 5,
-    ):
-        """Creates a thick sculpted bat/hollow/ivory wing panel (no flipped faces)."""
+    def add_wing_panel(self, mat: str, origin: Vec3, side: int, span: float = 1.8, height: float = 1.5, thickness: float = 0.07, folds: int = 6):
         part = self.get_part(mat)
         ox, oy, oz = origin
         ht = thickness * 0.5
@@ -368,30 +286,38 @@ class R6Node:
             t0, t1 = f / folds, (f + 1) / folds
             x0 = ox + side * (0.12 + span * t0)
             x1 = ox + side * (0.12 + span * t1)
-            y_top0 = oy + height * (0.45 * math.sin(t0 * math.pi * 0.9) + 0.15)
-            y_top1 = oy + height * (0.45 * math.sin(t1 * math.pi * 0.9) + 0.15)
-            y_bot0 = oy - height * (0.55 + 0.25 * math.sin(t0 * math.pi * 2.5))
-            y_bot1 = oy - height * (0.55 + 0.25 * math.sin(t1 * math.pi * 2.5))
-            z0 = oz + 0.18 + 0.35 * t0
-            z1 = oz + 0.18 + 0.35 * t1
-            # Front and back face with thickness
+            y_top0 = oy + height * (0.48 * math.sin(t0 * math.pi * 0.9) + 0.15)
+            y_top1 = oy + height * (0.48 * math.sin(t1 * math.pi * 0.9) + 0.15)
+            y_bot0 = oy - height * (0.55 + 0.28 * math.sin(t0 * math.pi * 2.5))
+            y_bot1 = oy - height * (0.55 + 0.28 * math.sin(t1 * math.pi * 2.5))
+            z0 = oz + 0.18 + 0.36 * t0
+            z1 = oz + 0.18 + 0.36 * t1
             if side > 0:
                 part.add_quad((x0, y_bot0, z0 - ht), (x1, y_bot1, z1 - ht), (x1, y_top1, z1 - ht), (x0, y_top0, z0 - ht))
                 part.add_quad((x1, y_bot1, z1 + ht), (x0, y_bot0, z0 + ht), (x0, y_top0, z0 + ht), (x1, y_top1, z1 + ht))
             else:
                 part.add_quad((x1, y_bot1, z1 - ht), (x0, y_bot0, z0 - ht), (x0, y_top0, z0 - ht), (x1, y_top1, z1 - ht))
                 part.add_quad((x0, y_bot0, z0 + ht), (x1, y_bot1, z1 + ht), (x1, y_top1, z1 + ht), (x0, y_top0, z0 + ht))
-            # Top ridge
             part.add_quad((x0, y_top0, z0 - ht), (x1, y_top1, z1 - ht), (x1, y_top1, z1 + ht), (x0, y_top0, z0 + ht))
 
 
-def export_glb(filepath: str, nodes: List[R6Node], materials: Dict[str, Material]) -> dict:
-    """Exports nodes + materials to a spec-compliant glTF 2.0 binary (.glb)."""
+def export_glb(
+    filepath: str,
+    nodes: List[R6Node],
+    materials: Dict[str, Material],
+    texture_cache: Optional[Dict[str, Dict[str, bytes]]] = None,
+) -> dict:
+    """Exports nodes + materials + embedded PNG PBR textures to a glTF 2.0 binary (.glb)."""
     bin_data = bytearray()
     buffer_views = []
     accessors = []
     meshes_gltf = []
     nodes_gltf = []
+    images_gltf = []
+    textures_gltf = []
+    samplers_gltf = [{"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497}]
+    tex_index_cache: Dict[Tuple[str, str], int] = {}
+
     used_mat_names = []
     mat_index_map: Dict[str, int] = {}
 
@@ -399,18 +325,33 @@ def export_glb(filepath: str, nodes: List[R6Node], materials: Dict[str, Material
         while len(buf) % 4 != 0:
             buf.append(0)
 
-    def add_buffer_view(data: bytes, target: int) -> int:
+    def add_buffer_view(data: bytes, target: Optional[int] = None) -> int:
         pad4(bin_data)
         offset = len(bin_data)
         bin_data.extend(data)
-        bv_idx = len(buffer_views)
-        buffer_views.append({
-            "buffer": 0,
-            "byteOffset": offset,
-            "byteLength": len(data),
-            "target": target,
-        })
-        return bv_idx
+        bv = {"buffer": 0, "byteOffset": offset, "byteLength": len(data)}
+        if target is not None:
+            bv["target"] = target
+        idx = len(buffer_views)
+        buffer_views.append(bv)
+        return idx
+
+    def get_embedded_tex(tex_key: str, slot: str) -> Optional[int]:
+        if not texture_cache or tex_key not in texture_cache:
+            return None
+        ck = (tex_key, slot)
+        if ck in tex_index_cache:
+            return tex_index_cache[ck]
+        png_bytes = texture_cache[tex_key].get(slot)
+        if not png_bytes:
+            return None
+        bv_idx = add_buffer_view(png_bytes, target=None)
+        img_idx = len(images_gltf)
+        images_gltf.append({"bufferView": bv_idx, "mimeType": "image/png"})
+        t_idx = len(textures_gltf)
+        textures_gltf.append({"sampler": 0, "source": img_idx})
+        tex_index_cache[ck] = t_idx
+        return t_idx
 
     total_tris = 0
     global_min = [1e9, 1e9, 1e9]
@@ -428,7 +369,6 @@ def export_glb(filepath: str, nodes: List[R6Node], materials: Dict[str, Material
                 used_mat_names.append(mat_name)
             mat_idx = mat_index_map[mat_name]
 
-            # Positions
             pos_bytes = bytearray()
             pmin = [1e9, 1e9, 1e9]
             pmax = [-1e9, -1e9, -1e9]
@@ -439,66 +379,44 @@ def export_glb(filepath: str, nodes: List[R6Node], materials: Dict[str, Material
                     pmax[k] = max(pmax[k], p[k])
                     global_min[k] = min(global_min[k], p[k])
                     global_max[k] = max(global_max[k], p[k])
-            pos_bv = add_buffer_view(bytes(pos_bytes), 34962)  # ARRAY_BUFFER
+            pos_bv = add_buffer_view(bytes(pos_bytes), 34962)
             pos_acc = len(accessors)
             accessors.append({
                 "bufferView": pos_bv,
-                "componentType": 5126,  # FLOAT
+                "componentType": 5126,
                 "count": len(part.positions),
                 "type": "VEC3",
                 "min": [round(v, 5) for v in pmin],
                 "max": [round(v, 5) for v in pmax],
             })
 
-            # Normals
             nrm_bytes = bytearray()
             for n in part.normals:
                 nrm_bytes.extend(struct.pack("<fff", n[0], n[1], n[2]))
             nrm_bv = add_buffer_view(bytes(nrm_bytes), 34962)
             nrm_acc = len(accessors)
-            accessors.append({
-                "bufferView": nrm_bv,
-                "componentType": 5126,
-                "count": len(part.normals),
-                "type": "VEC3",
-            })
+            accessors.append({"bufferView": nrm_bv, "componentType": 5126, "count": len(part.normals), "type": "VEC3"})
 
-            # UVs
             uv_bytes = bytearray()
             for uv in part.uvs:
                 uv_bytes.extend(struct.pack("<ff", uv[0], uv[1]))
             uv_bv = add_buffer_view(bytes(uv_bytes), 34962)
             uv_acc = len(accessors)
-            accessors.append({
-                "bufferView": uv_bv,
-                "componentType": 5126,
-                "count": len(part.uvs),
-                "type": "VEC2",
-            })
+            accessors.append({"bufferView": uv_bv, "componentType": 5126, "count": len(part.uvs), "type": "VEC2"})
 
-            # Indices (UNSIGNED_INT)
             idx_bytes = bytearray()
             for idx in part.indices:
                 idx_bytes.extend(struct.pack("<I", idx))
-            idx_bv = add_buffer_view(bytes(idx_bytes), 34963)  # ELEMENT_ARRAY_BUFFER
+            idx_bv = add_buffer_view(bytes(idx_bytes), 34963)
             idx_acc = len(accessors)
-            accessors.append({
-                "bufferView": idx_bv,
-                "componentType": 5125,  # UNSIGNED_INT
-                "count": len(part.indices),
-                "type": "SCALAR",
-            })
+            accessors.append({"bufferView": idx_bv, "componentType": 5125, "count": len(part.indices), "type": "SCALAR"})
 
             total_tris += len(part.indices) // 3
             primitives.append({
-                "attributes": {
-                    "POSITION": pos_acc,
-                    "NORMAL": nrm_acc,
-                    "TEXCOORD_0": uv_acc,
-                },
+                "attributes": {"POSITION": pos_acc, "NORMAL": nrm_acc, "TEXCOORD_0": uv_acc},
                 "indices": idx_acc,
                 "material": mat_idx,
-                "mode": 4,  # TRIANGLES
+                "mode": 4,
             })
 
         if primitives:
@@ -506,14 +424,28 @@ def export_glb(filepath: str, nodes: List[R6Node], materials: Dict[str, Material
             meshes_gltf.append({"name": node.name, "primitives": primitives})
             nodes_gltf.append({"name": node.name, "mesh": mesh_idx})
 
-    pad4(bin_data)
-    materials_gltf = [materials[m].to_gltf() for m in used_mat_names]
+    materials_gltf = []
+    for m_name in used_mat_names:
+        m = materials[m_name]
+        pbr = {
+            "baseColorFactor": m.base_color,
+            "metallicFactor": m.metallic,
+            "roughnessFactor": m.roughness,
+        }
+        entry = {"name": m.name, "pbrMetallicRoughness": pbr, "emissiveFactor": [0.0, 0.0, 0.0], "doubleSided": False}
+        if m.tex_key and texture_cache:
+            b_idx = get_embedded_tex(m.tex_key, "base")
+            if b_idx is not None:
+                pbr["baseColorFactor"] = [1.0, 1.0, 1.0, 1.0]
+                pbr["baseColorTexture"] = {"index": b_idx}
+            n_idx = get_embedded_tex(m.tex_key, "normal")
+            if n_idx is not None:
+                entry["normalTexture"] = {"index": n_idx, "scale": 0.75}
+        materials_gltf.append(entry)
 
+    pad4(bin_data)
     gltf_json = {
-        "asset": {
-            "version": "2.0",
-            "generator": "SoulSlayers-3D-Engine (PBR Matte R6 Modular)",
-        },
+        "asset": {"version": "2.0", "generator": "SoulSlayers-3D-Engine-v3 (R6 Modular Stylized PBR)"},
         "scene": 0,
         "scenes": [{"name": "Scene", "nodes": list(range(len(nodes_gltf)))}],
         "nodes": nodes_gltf,
@@ -523,6 +455,10 @@ def export_glb(filepath: str, nodes: List[R6Node], materials: Dict[str, Material
         "bufferViews": buffer_views,
         "buffers": [{"byteLength": len(bin_data)}],
     }
+    if images_gltf:
+        gltf_json["images"] = images_gltf
+        gltf_json["textures"] = textures_gltf
+        gltf_json["samplers"] = samplers_gltf
 
     json_bytes = json.dumps(gltf_json, separators=(",", ":")).encode("utf-8")
     while len(json_bytes) % 4 != 0:
@@ -540,14 +476,13 @@ def export_glb(filepath: str, nodes: List[R6Node], materials: Dict[str, Material
         f.write(bin_chunk_hdr)
         f.write(bin_data)
 
-    dims = [
-        round(global_max[k] - global_min[k], 3) if global_max[k] >= global_min[k] else 0.0
-        for k in range(3)
-    ]
+    dims = [round(global_max[k] - global_min[k], 3) if global_max[k] >= global_min[k] else 0.0 for k in range(3)]
     return {
         "triangles": total_tris,
         "parts": [n["name"] for n in nodes_gltf],
         "dimensions": {"x": dims[0], "y": dims[1], "z": dims[2]},
         "minY": round(global_min[1], 4) if global_min[1] < 1e8 else 0.0,
         "file_bytes": total_length,
+        "materials": len(materials_gltf),
+        "embedded_textures": len(images_gltf),
     }
