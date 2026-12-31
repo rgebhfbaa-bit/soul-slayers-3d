@@ -72,13 +72,15 @@
       <div class="brand-mark">SS</div>
       <div>
         <h1>Soul Slayers 3D v3 — معرض الإنتاج الكامل</h1>
-        <p>17 عدو • 13 زعيم • 30 سلاح • PBR Textures مدمجة • LOD0 / LOD1 / LOD2 • Roblox R6 Modular</p>
+        <p>17 عدو • 13 زعيم • 30 سلاح • 6 ديكورات (Props p195) • PBR Matte • LOD0/1/2</p>
       </div>
     </div>
     <div class="header-actions">
-      <a class="btn" href="./TECHNICAL_REPORT.md" target="_blank">📋 التقرير التقني</a>
-      <a class="btn" href="./manifest.json" download>📄 manifest.json</a>
-      <a class="btn btn-primary" href="./SoulSlayers_3D_Assets.zip" download>⬇ تحميل الحزمة الكاملة (.ZIP)</a>
+      <button class="btn btn-primary" id="modeChars">الشخصيات (30)</button>
+      <button class="btn" id="modeProps">الديكورات (6 Props)</button>
+      <a class="btn" href="./TECHNICAL_REPORT.md" target="_blank">📋 التقرير</a>
+      <a class="btn" href="./SoulSlayers_CloudAssets.zip" download>⬇ Props .ZIP</a>
+      <a class="btn" href="./SoulSlayers_3D_Assets.zip" download>⬇ Characters .ZIP</a>
     </div>
   </header>
 
@@ -371,6 +373,92 @@
     const res = await fetch('./manifest.json');
     const manifest = await res.json();
     manifestData = manifest.characters;
+    const pRes = await fetch('./Props/manifest.json');
+    const propsManifest = await pRes.json();
+    const propsData = propsManifest.props || [];
+    let appMode = 'chars';
+
+    function renderPropsRoster() {
+      const box = document.getElementById('roster');
+      const filtered = propsData.filter(p => !query || (`${p.name} ${p.title}`.toLowerCase().includes(query)));
+      box.innerHTML = filtered.map(p => `
+        <div class="card-item ${p.name === selectedId ? 'active' : ''}" data-prop="${p.name}">
+          <div class="card-top">
+            <span class="card-name">${p.filename}</span>
+            <span class="badge badge-boss">${p.triangle_count} tris</span>
+          </div>
+          <div class="card-meta">${p.title}</div>
+          <img src="./Props/${p.preview_png}" alt="${p.name}" style="width:100%;height:110px;object-fit:contain;margin-top:6px;border-radius:4px;background:#1a1d24;border:1px solid #2a2f3a;" />
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-prop]').forEach(el => {
+        el.onclick = () => {
+          const item = propsData.find(x => x.name === el.dataset.prop);
+          if (item) loadProp(item);
+        };
+      });
+    }
+
+    async function loadProp(p) {
+      currentEntry = null;
+      selectedId = p.name;
+      document.querySelectorAll('.card-item').forEach(el => el.classList.toggle('active', el.dataset.prop === p.name));
+      document.getElementById('loaderMsg').style.display = 'grid';
+      document.getElementById('vName').textContent = p.filename;
+      document.getElementById('vSub').textContent = `${p.title} • ${p.triangle_count} / ${p.budget_max} tris • Baked 512x512 PBR`;
+      document.getElementById('sType').textContent = 'ديكور (Prop)';
+      document.getElementById('sLevel').textContent = 'Phase 195';
+      document.getElementById('sFaction').textContent = 'Environment';
+      document.getElementById('sRegion').textContent = 'Soul Slayers';
+      document.getElementById('sTris').textContent = `${p.triangle_count} / ${p.budget_max}`;
+      document.getElementById('sLods').textContent = 'Low-Poly';
+      document.getElementById('sWTris').textContent = '—';
+      document.getElementById('sMats').textContent = '512x512 Albedo+Rough';
+      document.getElementById('sScale').textContent = `${p.dimensions.join('×')}m`;
+      document.getElementById('sGrip').textContent = `minY=${p.bounds_min[1]}`;
+      document.getElementById('sParts').innerHTML = `<span class="part-chip">bounds_min: [${p.bounds_min.join(', ')}]</span><span class="part-chip">bounds_max: [${p.bounds_max.join(', ')}]</span>`;
+      document.getElementById('dlChar').href = `./${p.path}`;
+      document.getElementById('dlChar').textContent = `⬇ تحميل ${p.filename}`;
+      document.getElementById('dlWpn').href = `./Props/${p.preview_png}`;
+      document.getElementById('dlWpn').textContent = `🖼 تحميل Preview (512×512)`;
+
+      if (currentChar) { scene.remove(currentChar); currentChar = null; }
+      if (currentWpn) { scene.remove(currentWpn); currentWpn = null; }
+      try {
+        const gltf = await loader.loadAsync(`./${p.path}`);
+        currentChar = gltf.scene;
+        applyWireframe(currentChar);
+        scene.add(currentChar);
+        const box3 = new THREE.Box3().setFromObject(currentChar);
+        const center = box3.getCenter(new THREE.Vector3());
+        const size = box3.getSize(new THREE.Vector3());
+        const dist = Math.max(size.x, size.y, size.z, 3.0) * 1.45;
+        controls.target.copy(center);
+        camera.position.set(center.x + dist * 0.55, center.y + dist * 0.35, center.z - dist * 0.9);
+        controls.update();
+      } catch (err) { console.error(err); }
+      finally { document.getElementById('loaderMsg').style.display = 'none'; }
+    }
+
+    function switchMode(mode) {
+      appMode = mode;
+      document.getElementById('modeChars').classList.toggle('btn-primary', mode === 'chars');
+      document.getElementById('modeProps').classList.toggle('btn-primary', mode === 'props');
+      if (mode === 'chars') {
+        document.getElementById('dlChar').textContent = '⬇ تحميل الشخصية (LOD0 .GLB)';
+        document.getElementById('dlWpn').textContent = '⚔ تحميل السلاح (LOD0 .GLB)';
+        renderRoster();
+        if (manifestData.length > 0) loadCharacter(manifestData.find(x => x.type === 'Boss') || manifestData[0]);
+      } else {
+        renderPropsRoster();
+        if (propsData.length > 0) loadProp(propsData[0]);
+      }
+    }
+
+    document.getElementById('modeChars').onclick = () => switchMode('chars');
+    document.getElementById('modeProps').onclick = () => switchMode('props');
+    document.getElementById('search').addEventListener('input', () => { if (appMode === 'props') renderPropsRoster(); });
+
     renderRoster();
     if (manifestData.length > 0) loadCharacter(manifestData.find(x => x.type === 'Boss') || manifestData[0]);
   </script>
